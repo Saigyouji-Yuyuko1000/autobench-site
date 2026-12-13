@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoBench — 任务板与更新日志</title>
+    <meta name="description" content="AutoBench 实时任务板与项目更新日志：让 AI 造出靠谱的 Benchmark，并让造题过程本身可进化。" />
+    <link rel="icon" type="image/svg+xml" href="./penguin-logo.svg" />
+    <script>
+      try {
+        var saved = localStorage.getItem("autobench-site.theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
