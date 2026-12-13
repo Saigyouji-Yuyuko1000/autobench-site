@@ -49,12 +49,8 @@ onMounted(syncDarkState);
   >
     <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
       <RouterLink to="/" class="flex min-w-0 items-center gap-2.5 text-gray-950 dark:text-white">
-        <img :src="logoSrc" alt="PenguinHarness" class="h-6 w-6 shrink-0" />
+        <img :src="logoSrc" alt="AutoBench" class="h-6 w-6 shrink-0" />
         <span class="truncate text-[15px] font-semibold tracking-tight">AutoBench</span>
-        <span class="hidden text-gray-300 sm:inline dark:text-gray-700">/</span>
-        <span class="hidden text-[13px] font-medium text-gray-500 sm:inline dark:text-gray-400">
-          PenguinHarness Research
-        </span>
       </RouterLink>
 
       <nav class="ml-4 hidden items-center gap-1 sm:flex" aria-label="主导航">
