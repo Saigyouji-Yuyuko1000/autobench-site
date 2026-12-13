@@ -36,12 +36,12 @@ function onBackdropClick(e: MouseEvent) {
 <template>
   <dialog
     ref="dialogRef"
-    class="quest-dialog"
+    class="quest-dialog max-h-[85vh] overflow-y-auto"
     @cancel.prevent="emit('close')"
     @click="onBackdropClick"
   >
     <div v-if="task">
-      <div class="flex items-start justify-between gap-4 border-b border-gray-200 px-5 pt-4 pb-3.5 dark:border-gray-800">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-gray-200 bg-white px-5 pt-4 pb-3.5 dark:border-gray-800 dark:bg-gray-950">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="mono text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -59,6 +59,12 @@ function onBackdropClick(e: MouseEvent) {
             </span>
             <span class="text-xs text-gray-500 dark:text-gray-400">
               {{ task.status === "active" ? "进行中" : "已完成" }}
+            </span>
+            <span
+              v-if="task.assignee"
+              class="mono rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
+            >
+              @{{ task.assignee }}
             </span>
           </div>
           <h3 class="mt-1.5 text-base font-semibold leading-snug text-gray-950 dark:text-white">
@@ -78,36 +84,81 @@ function onBackdropClick(e: MouseEvent) {
       <div class="space-y-4 px-5 py-4 text-sm leading-relaxed">
         <div>
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            任务说明
+            背景与目标
           </div>
           <p class="mt-1 text-gray-700 dark:text-gray-300">
-            {{ task.desc }}
+            {{ task.summary }}
+          </p>
+        </div>
+
+        <div v-if="task.steps && task.steps.length">
+          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
+            具体工作项与目标
+          </div>
+          <ol class="mt-1.5 list-decimal space-y-2 pl-5 text-gray-700 dark:text-gray-300">
+            <li v-for="(step, idx) in task.steps" :key="idx">
+              {{ step }}
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
+            验收标准 / 阶段产物
+          </div>
+          <p class="mt-1 text-gray-700 dark:text-gray-300">
+            {{ task.deliverable }}
           </p>
         </div>
 
         <div>
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            阶段产物 / 目标
-          </div>
-          <p class="mt-1 text-gray-700 dark:text-gray-300">
-            {{ task.output }}
-          </p>
-        </div>
-
-        <div v-if="task.refUrl">
-          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            关联仓库 / 参考项目
+            目标仓库
           </div>
           <p class="mt-1">
             <a
-              :href="task.refUrl"
+              :href="task.targetRepo"
               target="_blank"
               rel="noopener noreferrer"
               class="mono break-all text-xs text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-600 dark:text-brand-400 dark:decoration-brand-700"
             >
-              {{ task.refLabel || task.refUrl }}
+              {{ task.targetRepo }}
             </a>
           </p>
+        </div>
+
+        <div v-if="task.linkedPr">
+          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
+            关联 PR
+          </div>
+          <p class="mt-1">
+            <a
+              :href="task.linkedPr.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono break-all text-xs text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-600 dark:text-brand-400 dark:decoration-brand-700"
+            >
+              {{ task.linkedPr.url }}
+            </a>
+          </p>
+        </div>
+
+        <div v-if="task.refs && task.refs.length">
+          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
+            相关资料与开源仓库
+          </div>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-xs">
+            <li v-for="item in task.refs" :key="item.url">
+              <a
+                :href="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="break-all text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-600 dark:text-brand-400 dark:decoration-brand-700"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
