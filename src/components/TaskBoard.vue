@@ -57,7 +57,7 @@ function setPage(status: TaskStatus, next: number) {
 
 <template>
   <section id="board" class="scroll-mt-20">
-    <!-- Header matching PenguinHarness Community QuestsBoard -->
+    <!-- Board Header -->
     <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
       <div>
         <p class="mono mb-1.5 text-xs font-semibold tracking-wider text-brand-600 dark:text-brand-400">
