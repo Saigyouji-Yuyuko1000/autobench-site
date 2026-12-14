@@ -96,13 +96,13 @@ export const TASKS: TaskItem[] = [
   {
     slug: "kb-atlas-classification-tagging",
     status: "done",
-    title: "知识库图谱分类与 Pipeline / Judge 打标",
+    title: "知识库分类图谱与 Pipeline / Judge 打标",
     repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
     summary:
-      "围绕知识库里积累的 Benchmark 与论文，建立统一的 Atlas 分类图谱，并补齐造题 Pipeline 与 Judge 评测相关的结构化打标，解决过去资料分散、只能靠人工翻找的问题。",
+      "围绕知识库里积累的 Benchmark 与论文，建立统一的分类图谱，并补齐造题 Pipeline 与 Judge 评测相关的结构化打标，解决过去 Agent 在寻找造题 Pipeline 和 Judge 设计时需要逐篇翻查论文的问题。",
     deliverable:
-      "在知识库中落地了 Atlas 分类图谱与检索工具 abk，把 13 个领域下的 189 个现役 Benchmark 归入清晰分类，并完成了 547 条造题 Pipeline 多维打标及 Judge 评测相关标注。有了这套分类和打标后，团队和 Agent 可以直接快速筛出包含造题 Pipeline 或 Judge 设计的论文，也能一眼定位尚未覆盖的方向空白。",
+      "在知识库中落地了统一的分类图谱与命令行检索工具 abk，把 13 个领域下的 189 个现役 Benchmark 归入清晰分类，并完成了 547 条造题 Pipeline 多维打标及 Judge 评测相关标注。有了这套分类和打标后，Agent 可以直接通过检索快速定位包含特定造题 Pipeline 或 Judge 设计的论文，也能自动识别尚未覆盖的方向空白。",
     updatedAt: "2026-12-09",
   },
   {
