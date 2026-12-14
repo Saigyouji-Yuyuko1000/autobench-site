@@ -97,7 +97,15 @@ function onBackdropClick(e: MouseEvent) {
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
             阶段产物
           </div>
-          <p class="mt-1 text-gray-700 dark:text-gray-300">
+          <ol
+            v-if="Array.isArray(task.deliverable)"
+            class="mt-1.5 list-decimal space-y-1.5 pl-5 text-gray-700 dark:text-gray-300"
+          >
+            <li v-for="(item, idx) in task.deliverable" :key="idx">
+              {{ item }}
+            </li>
+          </ol>
+          <p v-else class="mt-1 text-gray-700 dark:text-gray-300">
             {{ task.deliverable }}
           </p>
         </div>

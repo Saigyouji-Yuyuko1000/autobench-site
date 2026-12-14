@@ -14,7 +14,7 @@ export interface TaskItem {
   assignee?: string;
   summary: string;
   steps?: string[];
-  deliverable: string;
+  deliverable: string | string[];
   updatedAt: string;
   refs?: TaskRef[];
 }
@@ -108,12 +108,15 @@ export const TASKS: TaskItem[] = [
   {
     slug: "plugin-v1-architecture",
     status: "done",
-    title: "@penguinharness/autobench 插件初版架构落地",
+    title: "AutoBench 插件初版落地与首轮造题跑通",
     repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
     summary:
-      "完成 Super / Meta / Pipeline / Judge 四角色纯文本 Skill 协作框架，采用 Docker 与 Harbor 1.0 容器挂载实现物理隔离，清理僵硬的硬编码拦截钩子与写死算分脚本。",
-    deliverable: "@penguinharness/autobench main @ 54ceb1e，6/6 基础测试通过。",
+      "搭建可进化的 AutoBench 插件初版，用纯文本 Skill 串联起 Super、Meta、Pipeline 与 Judge 四角色协作，并通过 Docker 与 Harbor 1.0 容器挂载保证物理隔离，验证从真实轨迹自动生产 Benchmark 的完整链路。",
+    deliverable: [
+      "实现并发布了初版 AutoBench Plugin，沉淀出不写死僵硬脚本的纯文本造题与评审框架。",
+      "通过该插件端到端跑通完整生产流程，基于 Harness Trace 成功生产出初版 Harness-Dev-Bench。",
+    ],
     updatedAt: "2026-12-09",
   },
   {
