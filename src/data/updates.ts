@@ -21,7 +21,7 @@ export const UPDATE_POSTS: UpdatePostMeta[] = [
     title: "临时快照：当前 AutoBench 插件中的 AutoResearch Prompt 实现",
     author: "PrismShadow",
     summary:
-      "单独展示当前 AutoBench 插件里 Meta Agent 与 Judge 的 AutoResearch Prompt 原文，方便对照讨论后续优化，新版改完后会移除。",
+      "单独展示当前 AutoBench 插件里 Meta Agent 的 AutoResearch Prompt 原文，方便对照讨论后续优化，新版改完后会移除。",
   },
 ];
 

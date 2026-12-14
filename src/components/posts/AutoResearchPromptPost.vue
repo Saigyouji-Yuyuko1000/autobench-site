@@ -133,21 +133,6 @@ Closed-loop benchmark optimizers can accidentally "cheat" difficulty metrics by 
 
 ## 4. Diversity Preservation Rule
 - Prevent evolution from collapsing onto one narrow trick or repeatedly cloning tasks from a single seed artifact; maintain genuine capability and scenario diversity across rounds.`;
-
-const PROMPT_JUDGE_RESEARCH = `# Phase A · Domain Auto-Research & Protocol Instantiation (judge_protocol.md)
-
-Before Round V0, Judge instantiates the immutable Judging Charter (\`judging-charter.md\`) into a concrete Domain Protocol (\`.autobench/judge_protocol.md\`) through Auto Research + \`judge-kb/\`.
-
-1. **Read the Immutable Charter**: Load \`references/judging-charter.md\` in full. Never weaken, omit, or override any core dimension, baseline weight, or the 30% extension cap.
-2. **Consult \`judge-kb/\` (and Optionally \`atlas/\`) + Targeted Web Research**:
-   - If \`kb_endpoint\` (\`AutoBench-Knowledge-Base\`) is available and \`enable_external_kb\` is not \`false\`:
-     - Search/filter \`judge-kb/index/README.md\` (and \`judge-kb/ranking/README.md\`) by the target \`domain\` and evaluation architecture, and read the top 3–5 most relevant \`judge-kb/notes/*.md\` & \`judge-kb/experiences/*.md\` files.
-     - Optionally query \`atlas/\` (via \`python3 <kb>/atlas/abk/abk.py\`) to inspect frontier peer benchmarks, common verifier types, and known evaluation pitfalls in this domain.
-   - Supplement with targeted Web Search when the domain involves newly emerging evaluation setups.
-3. **Concretize Every Charter Item for This Domain**:
-   Write \`.autobench/judge_protocol.md\` specifying the Block 1 Execution Plan, Block 2 Multi-Agent Review Plan, domain-specific Extensible Slots, Multi-Agent Sharding Plan, Sampling Strategy, and Effective Weight Table.
-4. **Freeze for the Entire Evolution Generation (V0 -> Vt)**:
-   Super Agent locks its SHA-256 hash via \`workspace-lifecycle.mjs freeze-judge-protocol <project_root>\` so every fresh Judge instance follows the exact same frozen protocol across rounds.`;
 </script>
 
 <template>
@@ -178,9 +163,9 @@ Before Round V0, Judge instantiates the immutable Judging Charter (\`judging-cha
       </div>
     </header>
 
-    <h2>一、当前 AutoResearch 分布在哪些 Skill 里</h2>
+    <h2>一、当前 AutoResearch 分布在哪些环节</h2>
     <p>
-      在当前初版插件里，AutoResearch 全部以纯文本 Prompt 写在以下三个环节中，分别驱动首次造题流程设计、跨轮次诊断进化，以及 Judge 的领域细则实例化：
+      在当前初版插件里，Meta Agent 侧的 AutoResearch 全部以纯文本 Prompt 写在以下两个阶段，分别驱动首次造题流程设计与跨轮次诊断进化：
     </p>
 
     <div class="table-scroll">
@@ -206,14 +191,6 @@ Before Round V0, Judge instantiates the immutable Judging Charter (\`judging-cha
               <code>evolution-policy.md</code>
             </td>
             <td>审读完整 Judge 结果与 Trace，按三级检索协议查知识库与 Web，归因修订 Spec 并记录 <code>evolution_diff.yaml</code>，再退后重跑。</td>
-          </tr>
-          <tr>
-            <td class="whitespace-nowrap"><strong>Judge · Phase A 领域调研</strong></td>
-            <td class="whitespace-nowrap">
-              <code>autobench-judge/SKILL.md</code><br />
-              <code>domain-research.md</code>
-            </td>
-            <td>在 V0 前执行一次，结合评审总纲、知识库与 Web 细化领域评审细则并冻结 SHA-256。该部分会随新版 Judge 方案一并重构。</td>
           </tr>
         </tbody>
       </table>
@@ -336,38 +313,7 @@ Before Round V0, Judge instantiates the immutable Judging Charter (\`judging-cha
       <pre><code>{{ PROMPT_EVOLUTION_POLICY }}</code></pre>
     </div>
 
-    <h2>四、Judge Phase A 领域 AutoResearch Prompt</h2>
-    <p>
-      当前插件里的 Judge 也在启动前包含一段一次性的 AutoResearch，用于把评审总纲细化为当前领域的场景协议并冻结。由于 Judge 整体规则正在重做，这里仅保留现状快照供对照。
-    </p>
-
-    <div class="my-5 overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 py-2 text-xs dark:border-gray-800 dark:bg-gray-950">
-        <span class="mono font-medium text-gray-700 dark:text-gray-300">
-          skills/autobench-judge/references/domain-research.md · Section 1
-        </span>
-        <div class="flex items-center gap-3">
-          <a
-            :href="`${REPO_BLOB}/skills/autobench-judge/references/domain-research.md`"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mono text-[11.5px] !no-underline"
-          >
-            GitHub 原文 ↗
-          </a>
-          <button
-            type="button"
-            class="mono rounded border border-gray-200 px-2 py-0.5 text-[11px] text-gray-600 transition-colors hover:border-gray-300 hover:text-gray-950 dark:border-gray-700 dark:text-gray-400 dark:hover:text-white"
-            @click="copyPrompt('judge-research', PROMPT_JUDGE_RESEARCH)"
-          >
-            {{ copiedId === "judge-research" ? "已复制" : "复制" }}
-          </button>
-        </div>
-      </div>
-      <pre><code>{{ PROMPT_JUDGE_RESEARCH }}</code></pre>
-    </div>
-
-    <h2>五、对照现状看到的几个待优化点</h2>
+    <h2>四、对照现状看到的几个待优化点</h2>
     <ul>
       <li>
         <strong>探索过程还是单路串行</strong>：目前每轮只由 Meta Agent 提出一份修订假设线性试错，还没有引入并行多假设探索、对照验证或长周期自动循环编排。
