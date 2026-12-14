@@ -4,13 +4,10 @@ import { UPDATE_POSTS } from "../data/updates";
 
 <template>
   <section id="updates" class="mt-14 scroll-mt-20">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-200 pb-3 dark:border-gray-800">
+    <div class="border-b border-gray-200 pb-3 dark:border-gray-800">
       <h2 class="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">
         更新日志
       </h2>
-      <span class="text-xs text-gray-500 dark:text-gray-400">
-        项目整体思路与阶段进展记录
-      </span>
     </div>
 
     <ul class="divide-y divide-gray-200 dark:divide-gray-800">

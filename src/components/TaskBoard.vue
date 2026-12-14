@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from "vue";
+import { reactive, ref } from "vue";
 import {
   SITE_REPO_URL,
   TASKS,
-  TASK_TRACKS,
   type TaskItem,
   type TaskStatus,
-  type TaskTrack,
 } from "../data/tasks";
 import TaskModal from "./TaskModal.vue";
 
 const PAGE_SIZE = 6;
 
-const activeTrack = ref<"全部" | TaskTrack>("全部");
 const selectedTask = ref<TaskItem | null>(null);
 const pageState = reactive<Record<TaskStatus, number>>({
   active: 1,
@@ -24,19 +21,8 @@ const STAGES: { key: TaskStatus; label: string; dotClass: string }[] = [
   { key: "done", label: "已完成", dotClass: "bg-emerald-600 dark:bg-emerald-400" },
 ];
 
-function selectTrack(track: "全部" | TaskTrack) {
-  activeTrack.value = track;
-  pageState.active = 1;
-  pageState.done = 1;
-}
-
-const filteredTasks = computed(() => {
-  if (activeTrack.value === "全部") return TASKS;
-  return TASKS.filter((t) => t.track === activeTrack.value);
-});
-
 function tasksFor(status: TaskStatus): TaskItem[] {
-  return filteredTasks.value.filter((t) => t.status === status);
+  return TASKS.filter((t) => t.status === status);
 }
 
 function pagedTasksFor(status: TaskStatus): TaskItem[] {
@@ -57,55 +43,20 @@ function setPage(status: TaskStatus, next: number) {
 
 <template>
   <section id="board" class="scroll-mt-20">
-    <!-- Board Header -->
-    <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
-      <div>
-        <p class="mono mb-1.5 text-xs font-semibold tracking-wider text-brand-600 dark:text-brand-400">
-          AUTOBENCH · TASK BOARD
-        </p>
-        <h1 class="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
-          任务板
-        </h1>
-        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          聚焦当前正在推进与已经落地的事项，点击任意条目查看详情。
-        </p>
-      </div>
+    <!-- Clean Minimal Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
+      <h1 class="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+        任务板
+      </h1>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <a
-          :href="`${SITE_REPO_URL}/issues`"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-9 items-center rounded-md border border-gray-200 bg-white px-3 text-xs font-medium text-gray-900 shadow-2xs transition-colors hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
-        >
-          发布 / 讨论任务 ↗
-        </a>
-      </div>
-    </div>
-
-    <!-- Track Filters -->
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-3 dark:border-gray-800">
-      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="按模块筛选任务">
-        <button
-          v-for="track in TASK_TRACKS"
-          :key="track"
-          type="button"
-          class="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
-          :class="
-            activeTrack === track
-              ? 'border-gray-950 bg-gray-950 text-white dark:border-white dark:bg-white dark:text-gray-950'
-              : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-950 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100'
-          "
-          :aria-pressed="activeTrack === track"
-          @click="selectTrack(track)"
-        >
-          {{ track }}
-        </button>
-      </div>
-
-      <div class="mono text-xs text-gray-500 dark:text-gray-400">
-        进行中 {{ tasksFor("active").length }} · 已完成 {{ tasksFor("done").length }}
-      </div>
+      <a
+        :href="`${SITE_REPO_URL}/issues`"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-9 items-center rounded-md border border-gray-200 bg-white px-3 text-xs font-medium text-gray-900 shadow-2xs transition-colors hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
+      >
+        发布 / 讨论任务 ↗
+      </a>
     </div>
 
     <!-- 2-Column Board (进行中 & 已完成) -->
@@ -131,14 +82,14 @@ function setPage(status: TaskStatus, next: number) {
           v-if="tasksFor(stage.key).length === 0"
           class="flex flex-1 items-center justify-center py-8 text-xs text-gray-400 dark:text-gray-600"
         >
-          该分类下暂无任务
+          暂无任务
         </div>
 
         <template v-else>
           <div class="flex flex-1 flex-col gap-2">
             <div
               v-for="task in pagedTasksFor(stage.key)"
-              :key="task.id"
+              :key="task.slug"
               class="group min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 shadow-2xs transition-colors hover:border-brand-500 focus-within:border-brand-500 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-brand-500"
             >
               <button
@@ -167,7 +118,7 @@ function setPage(status: TaskStatus, next: number) {
 
               <div class="mt-2 flex items-center justify-between gap-2 text-[11.5px] text-gray-500 dark:text-gray-400">
                 <span class="mono inline-flex min-w-0 flex-wrap items-center gap-1.5">
-                  <span>{{ task.id }}</span>
+                  <span class="truncate">{{ task.repoName }}</span>
                   <template v-if="task.linkedPr">
                     <span aria-hidden="true">·</span>
                     <span>{{ task.linkedPr.label }}</span>

@@ -7,10 +7,11 @@ export interface TaskRef {
 }
 
 export interface TaskItem {
-  id: string;
+  slug: string;
   status: TaskStatus;
   track: TaskTrack;
   title: string;
+  repoName: string;
   targetRepo: string;
   assignee?: string;
   linkedPr?: TaskRef;
@@ -22,15 +23,15 @@ export interface TaskItem {
 }
 
 export const SITE_REPO_URL = "https://github.com/Saigyouji-Yuyuko1000/autobench-site";
-export const TASK_TRACKS: readonly ("全部" | TaskTrack)[] = ["全部", "Plugin", "Judge", "KB"];
 
 export const TASKS: TaskItem[] = [
   // 进行中
   {
-    id: "AB-04",
+    slug: "plugin-usability-autoresearch",
     status: "active",
     track: "Plugin",
     title: "优化 AutoBench 插件可用性并融合前沿 AutoResearch 进化范式",
+    repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
     summary:
       "在真实造题场景中端到端实跑 @penguinharness/autobench 插件，系统排查工程故障与可用性断点；同时调研并吸收近期开源的自进化与自动化研究方法，将经验证有效的编排策略融入 AutoBench 的造题与迭代流程。",
@@ -54,10 +55,11 @@ export const TASKS: TaskItem[] = [
     ],
   },
   {
-    id: "AB-05",
+    slug: "judge-rules-stability",
     status: "active",
     track: "Judge",
     title: "设计 AutoBench Judge 评审规则并通过实验验证判定稳定性",
+    repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
     assignee: "ussumer",
     linkedPr: {
@@ -86,10 +88,11 @@ export const TASKS: TaskItem[] = [
     ],
   },
   {
-    id: "AB-06",
+    slug: "kb-targeted-ir",
     status: "active",
     track: "KB",
     title: "优化知识库结构并扩充面向明确 Target 的中间表示",
+    repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
     summary:
       "在现有「原始论文 → 隔离 Notes → Metadata 图谱」三层知识库基础上，持续完善结构化中间表示与检索能力，提升造题 Agent 与评审 Agent 获取可操作知识的效率；每一项中间表示优化都必须显式定义其服务的下游 Target 与衡量指标，避免无目标堆砌字段。",
@@ -111,10 +114,11 @@ export const TASKS: TaskItem[] = [
 
   // 已完成
   {
-    id: "AB-01",
+    slug: "kb-three-tier-foundation",
     status: "done",
     track: "KB",
     title: "知识库三层基建与 atlas/ 图谱初版合入",
+    repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
     summary:
       "完成三层知识库底座搭建并合入主干：底层沉淀原始论文与资产链接，中层建立双向隔离的 builder-kb 与 judge-kb 深读笔记共 64 篇，顶层构建覆盖 13 领域、189 个现役 Benchmark 与 547 条 4 维管线的结构化图谱与 abk 只读检索工具。",
@@ -128,10 +132,11 @@ export const TASKS: TaskItem[] = [
     ],
   },
   {
-    id: "AB-02",
+    slug: "plugin-v1-architecture",
     status: "done",
     track: "Plugin",
     title: "@penguinharness/autobench 插件初版架构落地",
+    repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
     summary:
       "完成 Super / Meta / Pipeline / Judge 四角色纯文本 Skill 协作框架，采用 Docker 与 Harbor 1.0 容器挂载实现物理隔离，清理僵硬的硬编码拦截钩子与写死算分脚本。",
@@ -145,13 +150,14 @@ export const TASKS: TaskItem[] = [
     ],
   },
   {
-    id: "AB-03",
+    slug: "cross-domain-benchmark-survey",
     status: "done",
     track: "Judge",
     title: "跨领域好 / 坏 Benchmark 调研与正反候选池初筛",
+    repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
     summary:
-      "交叉梳理 Benchmarks' Last Exam、Epoch AI、BetterBench、atlas/eval.md 与 64 篇深读笔记，归纳出已饱和、算分代码 Bug、容器绕过与隐藏规则误杀 4 类典型失效模式，并整理出跨领域正反候选池与成对改进论文检索清单，为 AB-05 稳定性验证提供数据基础。",
+      "交叉梳理 Benchmarks' Last Exam、Epoch AI、BetterBench、atlas/eval.md 与 64 篇深读笔记，归纳出已饱和、算分代码 Bug、容器绕过与隐藏规则误杀 4 类典型失效模式，并整理出跨领域正反候选池与成对改进论文检索清单，为 Judge 稳定性验证提供数据基础。",
     deliverable: "形成跨领域 Reject 全量集与 Accept 洁净前沿子集候选清单及批量改进对检索目录。",
     updatedAt: "2026-12-10",
   },

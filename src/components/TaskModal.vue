@@ -44,9 +44,6 @@ function onBackdropClick(e: MouseEvent) {
       <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-gray-200 bg-white px-5 pt-4 pb-3.5 dark:border-gray-800 dark:bg-gray-950">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="mono text-xs font-medium text-gray-500 dark:text-gray-400">
-              {{ task.id }}
-            </span>
             <span
               class="mono rounded px-1.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset"
               :class="
@@ -56,6 +53,9 @@ function onBackdropClick(e: MouseEvent) {
               "
             >
               {{ task.track }}
+            </span>
+            <span class="mono text-xs font-medium text-gray-500 dark:text-gray-400">
+              {{ task.repoName }}
             </span>
             <span class="text-xs text-gray-500 dark:text-gray-400">
               {{ task.status === "active" ? "进行中" : "已完成" }}
