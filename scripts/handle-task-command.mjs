@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { parseAssignees, parseSections } from "./sync-tasks.mjs";
 
 const MAINTAINER_ROLES = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
-function upsertSection(body, heading, value) {
+export function upsertSection(body, heading, value) {
   const text = String(body ?? "").replace(/\r\n/g, "\n");
   const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp(`(^###\\s+${escaped}\\s*\\n+)([\\s\\S]*?)(?=\\n###\\s+|$)`, "m");
@@ -12,6 +14,30 @@ function upsertSection(body, heading, value) {
   }
   const suffix = text.endsWith("\n") ? "" : "\n";
   return `${text}${suffix}\n### ${heading}\n\n${value}\n`;
+}
+
+export function formatAssignees(list) {
+  if (!list.length) return "_No response_";
+  return list.map((u) => `@${u}`).join(", ");
+}
+
+export function addAssignees(existing, toAdd) {
+  const result = [...existing];
+  const seen = new Set(existing.map((u) => u.toLowerCase()));
+  for (const raw of toAdd) {
+    const clean = String(raw ?? "").replace(/^@+/, "").trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(clean);
+  }
+  return result;
+}
+
+export function removeAssignees(existing, toRemove) {
+  const drop = new Set(toRemove.map((u) => String(u ?? "").replace(/^@+/, "").trim().toLowerCase()));
+  return existing.filter((u) => !drop.has(u.toLowerCase()));
 }
 
 async function ghApi(method, path, body) {
@@ -52,39 +78,57 @@ async function main() {
   if (!hasTaskLabel) return;
 
   const firstLine = String(comment.body ?? "").trim().split(/\r?\n/)[0].trim();
-  const cmdMatch = firstLine.match(/^\/(claim|unclaim|done|complete|reopen)(?:\s+@?([A-Za-z0-9-]+))?\s*$/i);
+  const cmdMatch = firstLine.match(/^\/(claim|unclaim|done|complete|reopen)(?:\s+(.*))?$/i);
   if (!cmdMatch) return;
 
   const cmd = cmdMatch[1].toLowerCase();
-  const targetArg = cmdMatch[2];
+  const argTokens = (cmdMatch[2] ?? "")
+    .split(/[\s,，、]+/)
+    .map((s) => s.replace(/^@+/, "").trim())
+    .filter((s) => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(s));
+
   const actor = comment.user?.login;
   const isMaintainer = MAINTAINER_ROLES.has(comment.author_association);
   const num = issue.number;
   let body = issue.body ?? "";
+  const sections = parseSections(body);
+  const currentAssignees = parseAssignees(sections["认领人"] || sections["Assignee"], issue.assignees);
   let changed = false;
 
   if (cmd === "claim") {
-    const claimant = targetArg && isMaintainer ? targetArg : actor;
-    if (!claimant) return;
-    body = upsertSection(body, "认领人", `@${claimant}`);
+    const targets = argTokens.length > 0 && isMaintainer ? argTokens : actor ? [actor] : [];
+    if (!targets.length) return;
+    const next = addAssignees(currentAssignees, targets);
+    body = upsertSection(body, "认领人", formatAssignees(next));
     await ghApi("PATCH", `/repos/${repo}/issues/${num}`, { body });
     try {
-      await ghApi("POST", `/repos/${repo}/issues/${num}/assignees`, { assignees: [claimant] });
+      await ghApi("POST", `/repos/${repo}/issues/${num}/assignees`, { assignees: targets });
     } catch {
       // Non-collaborators may not be assignable via native assignees; body field is the source of truth
     }
-    await reply(repo, num, `已登记认领人：\`@${claimant}\`，任务板将在约半分钟内自动同步。`);
+    await reply(
+      repo,
+      num,
+      `已更新认领人：${next.map((u) => `\`@${u}\``).join("、")}，任务板将在约半分钟内自动同步。`,
+    );
     changed = true;
   } else if (cmd === "unclaim") {
-    const currentMatch = body.match(/^###\s+认领人\s*\n+\s*@?([A-Za-z0-9-]+)/m);
-    const current = currentMatch ? currentMatch[1] : issue.assignees?.[0]?.login;
-    if (!isMaintainer && current && current.toLowerCase() !== String(actor).toLowerCase()) {
-      await reply(repo, num, `当前任务已由 \`@${current}\` 认领，仅认领人本人或维护者可取消认领。`);
+    const targets = argTokens.length > 0 && isMaintainer ? argTokens : actor ? [actor] : [];
+    if (!targets.length) return;
+    const next = removeAssignees(currentAssignees, targets);
+    if (next.length === currentAssignees.length) {
+      await reply(repo, num, `当前认领列表中未找到 ${targets.map((u) => `\`@${u}\``).join("、")}。`);
       return;
     }
-    body = upsertSection(body, "认领人", "_No response_");
-    await ghApi("PATCH", `/repos/${repo}/issues/${num}`, { body, assignees: [] });
-    await reply(repo, num, `已取消认领，任务板将自动同步。`);
+    body = upsertSection(body, "认领人", formatAssignees(next));
+    await ghApi("PATCH", `/repos/${repo}/issues/${num}`, { body });
+    try {
+      await ghApi("DELETE", `/repos/${repo}/issues/${num}/assignees`, { assignees: targets });
+    } catch {
+      // ignore if user was not in native assignees
+    }
+    const statusText = next.length ? `当前剩余认领人：${next.map((u) => `\`@${u}\``).join("、")}` : "当前暂无认领人";
+    await reply(repo, num, `已取消认领，${statusText}，任务板将自动同步。`);
     changed = true;
   } else if (cmd === "done" || cmd === "complete") {
     if (!isMaintainer) {
@@ -115,7 +159,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

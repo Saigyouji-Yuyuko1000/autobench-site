@@ -104,16 +104,30 @@ function extractRepoName(targetRepo) {
   }
 }
 
-function parseAssignee(bodyField, issueAssignees) {
+export function parseAssignees(bodyField, issueAssignees) {
+  const result = [];
+  const seen = new Set();
+  const add = (login) => {
+    const clean = String(login ?? "").replace(/^@+/, "").trim();
+    if (!clean || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(clean)) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    result.push(clean);
+  };
+
   const cleaned = cleanField(bodyField);
   if (cleaned) {
-    const m = cleaned.match(/@?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)/);
-    if (m) return m[1];
+    for (const token of cleaned.split(/[\s,，、;/]+/)) {
+      add(token);
+    }
   }
-  if (Array.isArray(issueAssignees) && issueAssignees.length > 0 && issueAssignees[0]?.login) {
-    return issueAssignees[0].login;
+  if (Array.isArray(issueAssignees)) {
+    for (const user of issueAssignees) {
+      if (user?.login) add(user.login);
+    }
   }
-  return undefined;
+  return result;
 }
 
 function resolveStatus(issue, bodyStatus) {
@@ -143,7 +157,7 @@ export function issueToTask(issue, repoFullName) {
   const steps = parseListItems(sections["具体工作项与目标"] || sections["具体工作项"]);
   const deliverable = parseDeliverable(sections["阶段产物"] || sections["Deliverable"]);
   const refs = parseRefs(sections["参考资料"] || sections["Original Papers & Repository Links"], targetRepo);
-  const assignee = parseAssignee(sections["认领人"] || sections["Assignee"], issue.assignees);
+  const assignees = parseAssignees(sections["认领人"] || sections["Assignee"], issue.assignees);
   const status = resolveStatus(issue, sections["状态"] || sections["Status"]);
   const updatedAt = resolveDate(issue, sections);
 
@@ -159,7 +173,7 @@ export function issueToTask(issue, repoFullName) {
     deliverable: deliverable || "待补充。",
     updatedAt,
   };
-  if (assignee) task.assignee = assignee;
+  if (assignees.length > 0) task.assignees = assignees;
   if (steps.length > 0) task.steps = steps;
   if (refs.length > 0) task.refs = refs;
   return task;

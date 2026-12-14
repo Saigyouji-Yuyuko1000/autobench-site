@@ -1,22 +1,25 @@
 {
   "repo": "Saigyouji-Yuyuko1000/autobench-site",
-  "syncedAt": "2026-12-14T04:11:43.269Z",
+  "syncedAt": "2026-12-14T04:46:22.386Z",
   "tasks": [
     {
       "slug": "issue-3",
       "issueNumber": 3,
       "issueUrl": "https://github.com/Saigyouji-Yuyuko1000/autobench-site/issues/3",
       "status": "active",
-      "title": "优化 AutoBench 插件可用性并融合前沿 AutoResearch 进化范式",
+      "title": "优化 AutoBench 插件可用性并融合前沿 AutoResearch 方法",
       "repoName": "penguin-harness-autobench",
       "targetRepo": "https://github.com/Prism-Shadow/penguin-harness-autobench",
-      "summary": "在真实造题场景中端到端实跑 @penguinharness/autobench 插件，系统排查工程故障与可用性断点；同时调研并吸收近期开源的自进化与自动化研究方法，将经验证有效的编排策略融入 AutoBench 的造题与迭代流程。",
-      "deliverable": "在 penguin-harness-autobench 提交 PR，包含 Bug 修复清单、AutoResearch 方法融合设计文档、改版前后实跑对照记录与回归测试。",
+      "summary": "在真实造题场景中使用 PenguinHarness 端到端运行 @penguinharness/autobench 插件，系统排查并修复现有插件的故障；同时调研并吸收近期开源的 AutoResearch 方法，将有效的编排策略融入 AutoBench 的造题与迭代流程中。",
+      "deliverable": [
+        "故障修复 PR：在 penguin-harness-autobench 提交插件故障修复，附端到端实跑排查记录与修复清单。",
+        "AutoResearch 融合 PR：在 penguin-harness-autobench 提交融入 AutoResearch 编排策略的改版方案，附改版前后的端到端实跑对照结果。"
+      ],
       "updatedAt": "2026-12-14",
       "steps": [
-        "端到端实跑与工程排障：完整运行 Super / Meta / Pipeline / Judge 执行链路，定位并修复容器隔离、依赖环境、断点续跑、日志追踪与跨平台兼容等工程问题，并补充可复现的自动化回归测试。",
-        "调研并融合前沿 AutoResearch 思路：重点拆解 RedRSI-Serve 的多 Agent 分工协同、历史轨迹记忆库与低开销验证循环机制，以及 ARIS 的轻量纯 Markdown Skill 编排、跨模型评审循环与长程自动化实验范式，提炼可迁移至 AutoBench 造题过程进化的具体方案并落地。",
-        "前后对照验证：选取至少一个真实造题场景完成优化前后的端到端对照运行，记录流程稳定性、任务产出质量、耗时与 MMSP 成本变化。"
+        "端到端实跑与故障排查：在真实造题场景中用 PenguinHarness 完整运行链路，排查并修复插件中的故障。",
+        "调研并融合开源 AutoResearch 方法：拆解 RedRSI-Serve 与 ARIS 这两项工作，看看有哪些有效思路可以合入到 AutoBench 插件中并落地。",
+        "改版前后对照验证：选取至少一个真实造题场景完成优化前后的端到端对照运行，记录流程稳定性、任务产出质量、耗时与 MMSP 成本变化。"
       ],
       "refs": [
         {
@@ -37,14 +40,18 @@
       "title": "设计 AutoBench Judge 评审规则并通过实验验证判定稳定性",
       "repoName": "penguin-harness-autobench",
       "targetRepo": "https://github.com/Prism-Shadow/penguin-harness-autobench",
-      "summary": "构建严谨、可复现的 AutoBench Judge 评审规则体系，明确单题评审向整榜判定外推的统计口径、模型区分度与能力偏序度量以及跨轮迭代反馈机制，并通过跨领域多榜实验与重复压测证明 Judge 判定具备高稳定性与区分力。",
-      "deliverable": "定稿 Judge 规范文档与配套验证工具，提交跨领域多榜实测日志、稳定性压测统计报告与完整复现命令，提交 PR 并通过评审合入主干。",
+      "summary": "设计一套清晰、可复现的 AutoBench Judge 评审规则，使 Judge 能够稳定区分好坏 Benchmark，并能比较不同迭代轮次产出的 Benchmark 优劣，为造题流程的迭代提供可靠反馈。",
+      "deliverable": [
+        "Judge 规则 PR：在 penguin-harness-autobench 提交定稿的 Judge 评审规则与配套工具。",
+        "稳定性实验报告：附各领域多榜实测结果与重复测试的稳定性验证记录。"
+      ],
       "updatedAt": "2026-12-14",
-      "assignee": "ussumer",
+      "assignees": [
+        "ussumer"
+      ],
       "steps": [
-        "收敛评审规则与统计口径：以纯文本规则为主体设计评审框架，明确单题与整榜检查原则、大数据集抽样与置信度口径、强弱模型能力偏序与饱和度检验，以及跨轮版本的偏序定位与优胜劣汰机制。",
-        "跨领域正反多榜回归实测：在覆盖已知高质量洁净集与已知缺陷全量集的跨领域公开 Benchmark 上完整运行有效性审查与模型实跑检验，验证正反分离准确率，并与 Benchmarks' Last Exam、Epoch AI 等独立公开审计结果交叉核对。",
-        "判定稳定性压测：在固定题池下开展多随机种子重复抽样、匿名重复插入排序及跨评审模型一致性测试，量化误放率、误拒率与排位抖动范围。"
+        "确定评审规则：以纯文本规则为主体设计评审框架，明确单题与整榜的评判方式、大数据集抽样方法、模型实跑检验以及跨轮版本的偏序比较规则。",
+        "多榜实测与稳定性验证：在公开的正反 Benchmark 上运行 Judge，验证其能否稳定拉开好坏差距，且在多次重复测试下结果保持稳定。"
       ],
       "refs": [
         {
@@ -58,17 +65,18 @@
       "issueNumber": 5,
       "issueUrl": "https://github.com/Saigyouji-Yuyuko1000/autobench-site/issues/5",
       "status": "active",
-      "title": "构建跨领域好 / 坏 Benchmark 评测集与偏序验证标尺",
+      "title": "构建各领域由好到坏的 Benchmark 列表",
       "repoName": "penguin-harness-autobench",
       "targetRepo": "https://github.com/Prism-Shadow/penguin-harness-autobench",
-      "summary": "围绕 Judge 评审规则的实验验证需求，系统调研并筛选跨领域的正反公开 Benchmark，明确高质量洁净集与典型缺陷全量集的界定口径，构建可用于检验 Judge 区分力与稳定性的偏序验证标尺。",
-      "deliverable": "输出跨领域正反 Benchmark 验证集清单、去脏与分层口径说明，以及可供 Judge 稳定性实验直接调用的验证标尺。",
+      "summary": "我们的 Judge 本身基于偏序关系运作。本任务旨在为各个领域分别构建一份由好到坏排序的公开 Benchmark 列表，一方面在验证阶段检验 Judge 在各领域的区分能力与稳定性，另一方面在实际评审时作为偏序序列，直接用来定位和比较新生成 Benchmark 的相对质量。",
+      "deliverable": "按领域划分、各自由好到坏排序的 Benchmark 偏序列表及其筛选依据，直接服务于 Judge 的稳定性验证与实际偏序评审。",
       "updatedAt": "2026-12-14",
-      "assignee": "ussumer",
+      "assignees": [
+        "ussumer"
+      ],
       "steps": [
-        "梳理主流 Benchmark 的典型失效模式，覆盖已饱和、算分代码 Bug、容器与环境泄漏及隐藏规则误杀等场景，明确正反样本的入选与剔除标准。",
-        "筛选跨领域正反验证样本，分别整理缺陷全量集与逐题审计去脏后的洁净前沿子集，并补充旧版与改进版成对演进的公开 Benchmark。",
-        "与 Judge 评审规则设计并行推进，将验证标尺接入实测链路，用于检验 Judge 能否稳定拉开好坏分离度且多次重测不抖动。"
+        "按领域调研并筛选具有代表性的公开 Benchmark，覆盖不同的质量档次。",
+        "结合公开审计结论与实测依据，为每个领域整理出由好到坏排列的 Benchmark 偏序列表，用于 Judge 的验证与实际评审。"
       ],
       "refs": [
         {
@@ -82,16 +90,19 @@
       "issueNumber": 6,
       "issueUrl": "https://github.com/Saigyouji-Yuyuko1000/autobench-site/issues/6",
       "status": "active",
-      "title": "优化知识库结构并扩充面向明确 Target 的中间表示",
+      "title": "优化知识库结构",
       "repoName": "AutoBench-Knowledge-Base",
       "targetRepo": "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
-      "summary": "在现有「原始论文 → 隔离 Notes → Metadata 图谱」三层知识库基础上，持续完善结构化中间表示与检索能力，提升造题 Agent 与评审 Agent 获取可操作知识的效率；每一项中间表示优化都必须显式定义其服务的下游 Target 与衡量指标，避免无目标堆砌字段。",
-      "deliverable": "在 AutoBench-Knowledge-Base 提交 PR，包含每项优化的 Target 规格清单、新增中间表示与检索工具实现、检索效果对照评测记录及单测与 Lint 校验。",
+      "summary": "在现有「原始论文 → 深读 Notes → Metadata 图谱」三层知识库基础上，继续优化知识库结构并添加面向 Agent 的中间表示与检索能力，让造题 Agent 与评审 Agent 能更直接地查到可用信息。每一项优化都需要先明确具体的 Target，避免无目标地堆砌字段。",
+      "deliverable": [
+        "优化 Target 清单：逐项说明新增中间表示的服务对象、解决的问题与衡量方式。",
+        "知识库 PR：在 AutoBench-Knowledge-Base 提交新增中间表示、检索能力及优化前后的效果对照记录。"
+      ],
       "updatedAt": "2026-12-14",
       "steps": [
-        "为每项优化声明明确 Target：在动手改造前，逐项写明该中间表示服务的下游消费角色、要解决的具体检索或决策瓶颈、字段与关系 Schema，以及衡量优化效果的量化验收口径。",
-        "按高频场景扩充中间表示：围绕造题流水线选型、容器与环境防泄漏模式、判分器典型失效模式及好坏 Benchmark 审计线索等核心需求，补充机器可读的结构化图谱视图、关系边与 abk 检索能力。",
-        "隔离校验与检索效果对照：同步更新索引脚本、Lint 校验与单元测试，保持 builder-kb 与 judge-kb 严格双向隔离，并基于典型 Agent 检索用例对比优化前后的召回率、准确率与上下文开销。"
+        "明确每项优化的 Target：在新增或调整中间表示之前，先说明这项优化服务于哪类 Agent、要解决什么检索问题，以及如何判断优化是否有效。",
+        "添加中间表示与检索能力：围绕造题 Agent 与评审 Agent 的高频查阅需求，补充结构化标注与检索工具，保持造题与评审两类知识库互不干扰。",
+        "检索效果对比：用典型 Agent 查询场景对比优化前后的查找准确率与上下文开销。"
       ]
     },
     {

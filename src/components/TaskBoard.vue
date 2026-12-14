@@ -109,9 +109,11 @@ function setPage(status: TaskStatus, next: number) {
                   <span class="truncate">{{ task.repoName }}</span>
                   <span aria-hidden="true">·</span>
                   <span>{{ task.updatedAt }}</span>
-                  <template v-if="task.assignee">
+                  <template v-if="task.assignees && task.assignees.length">
                     <span aria-hidden="true">·</span>
-                    <span class="text-gray-700 dark:text-gray-300">@{{ task.assignee }}</span>
+                    <span class="text-gray-700 dark:text-gray-300">
+                      {{ task.assignees.map((u) => `@${u}`).join(", ") }}
+                    </span>
                   </template>
                 </span>
                 <button

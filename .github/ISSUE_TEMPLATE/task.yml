@@ -26,8 +26,8 @@ body:
     id: assignee
     attributes:
       label: 认领人
-      description: 选填，填写 GitHub 用户名（如 @ussumer），未认领可留空
-      placeholder: "@username"
+      description: 选填，填写 GitHub 用户名，支持多人认领（用逗号或空格分隔，如 @user1, @user2），未认领可留空
+      placeholder: "@user1, @user2"
   - type: textarea
     id: summary
     attributes:

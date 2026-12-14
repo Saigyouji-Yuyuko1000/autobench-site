@@ -15,7 +15,7 @@ export interface TaskItem {
   title: string;
   repoName: string;
   targetRepo: string;
-  assignee?: string;
+  assignees?: string[];
   summary: string;
   steps?: string[];
   deliverable: string | string[];

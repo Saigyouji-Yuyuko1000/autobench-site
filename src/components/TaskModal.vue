@@ -53,9 +53,11 @@ function onBackdropClick(e: MouseEvent) {
             <span>{{ task.repoName }}</span>
             <span aria-hidden="true">·</span>
             <span>{{ task.status === "active" ? "进行中" : "已完成" }}</span>
-            <template v-if="task.assignee">
+            <template v-if="task.assignees && task.assignees.length">
               <span aria-hidden="true">·</span>
-              <span class="text-gray-700 dark:text-gray-300">@{{ task.assignee }}</span>
+              <span class="text-gray-700 dark:text-gray-300">
+                {{ task.assignees.map((u) => `@${u}`).join(", ") }}
+              </span>
             </template>
           </div>
           <h3 class="mt-1.5 text-base font-semibold leading-snug text-gray-950 dark:text-white">
@@ -156,8 +158,10 @@ function onBackdropClick(e: MouseEvent) {
             class="font-medium text-brand-700 hover:underline dark:text-brand-400"
           >
             {{
-              task.status === "active" && !task.assignee
-                ? `去 Issue #${task.issueNumber} 回复 /claim 认领 ↗`
+              task.status === "active"
+                ? task.assignees && task.assignees.length
+                  ? `去 Issue #${task.issueNumber} 回复 /claim 加入认领 ↗`
+                  : `去 Issue #${task.issueNumber} 回复 /claim 认领 ↗`
                 : `查看 Issue #${task.issueNumber} ↗`
             }}
           </a>
