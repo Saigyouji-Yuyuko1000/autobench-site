@@ -112,22 +112,6 @@ function onBackdropClick(e: MouseEvent) {
           </p>
         </div>
 
-        <div v-if="task.linkedPr">
-          <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            关联 PR
-          </div>
-          <p class="mt-1">
-            <a
-              :href="task.linkedPr.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mono break-all text-xs text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-600 dark:text-brand-400 dark:decoration-brand-700"
-            >
-              {{ task.linkedPr.url }}
-            </a>
-          </p>
-        </div>
-
         <div v-if="task.refs && task.refs.length">
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
             相关资料与开源仓库

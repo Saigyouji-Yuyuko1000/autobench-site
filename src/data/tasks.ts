@@ -12,7 +12,6 @@ export interface TaskItem {
   repoName: string;
   targetRepo: string;
   assignee?: string;
-  linkedPr?: TaskRef;
   summary: string;
   steps?: string[];
   deliverable: string;
@@ -58,25 +57,17 @@ export const TASKS: TaskItem[] = [
     repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
     assignee: "ussumer",
-    linkedPr: {
-      label: "PR #1",
-      url: "https://github.com/Prism-Shadow/penguin-harness-autobench/pull/1",
-    },
     summary:
-      "构建严谨、可复现的 AutoBench Judge 评审规则体系，明确单题缺陷向整榜判定外推的统计口径、前沿模型区分度度量与跨轮迭代反馈方式，并通过跨领域多榜实验与重复压测证明 Judge 判定具备高稳定性与区分力。",
+      "构建严谨、可复现的 AutoBench Judge 评审规则体系，明确单题评审向整榜判定外推的统计口径、模型区分度与能力偏序度量以及跨轮迭代反馈机制，并通过跨领域多榜实验与重复压测证明 Judge 判定具备高稳定性与区分力。",
     steps: [
-      "收敛评审规则与统计口径：对齐并整合核心评审框架与 PR #1 提出的 ADR v5 统计审计设计，明确全局协议与单题反例界定、自适应抽样与 Clopper-Pearson 置信区间判定、区分度与能力偏序检验以及跨轮版本优胜劣汰机制。",
-      "跨领域正反多榜回归实测：在覆盖已知高质量洁净集与已知缺陷全量集的跨领域公开 Benchmark 上完整运行有效性审查与模型区分度实跑，检验正反分离准确率，并与 Benchmarks' Last Exam、Epoch AI 等独立公开审计结果交叉核对。",
+      "收敛评审规则与统计口径：以纯文本规则为主体设计评审框架，明确单题与整榜检查原则、大数据集抽样与置信度口径、强弱模型能力偏序与饱和度检验，以及跨轮版本的偏序定位与优胜劣汰机制。",
+      "跨领域正反多榜回归实测：在覆盖已知高质量洁净集与已知缺陷全量集的跨领域公开 Benchmark 上完整运行有效性审查与模型实跑检验，验证正反分离准确率，并与 Benchmarks' Last Exam、Epoch AI 等独立公开审计结果交叉核对。",
       "判定稳定性压测：在固定题池下开展多随机种子重复抽样、匿名重复插入排序及跨评审模型一致性测试，量化误放率、误拒率与排位抖动范围。",
     ],
     deliverable:
-      "定稿 Judge 规范文档与可执行审计工具，提交跨领域多榜实测日志、稳定性压测统计报告与完整复现命令，关联 PR 通过评审合入主干。",
+      "定稿 Judge 规范文档与配套验证工具，提交跨领域多榜实测日志、稳定性压测统计报告与完整复现命令，提交 PR 并通过评审合入主干。",
     updatedAt: "2026-12-13",
     refs: [
-      {
-        label: "PR #1 · Add an optional ADR v5 benchmark audit ↗",
-        url: "https://github.com/Prism-Shadow/penguin-harness-autobench/pull/1",
-      },
       {
         label: "Benchmarks' Last Exam ↗",
         url: "https://benchmarks-last-exam.com/",
