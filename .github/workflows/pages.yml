@@ -4,10 +4,22 @@ on:
   push:
     branches:
       - main
+  issues:
+    types:
+      - opened
+      - edited
+      - closed
+      - reopened
+      - labeled
+      - unlabeled
+      - assigned
+      - unassigned
+      - deleted
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
@@ -31,9 +43,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Sync tasks from GitHub Issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run sync:tasks
+
+      - name: Test task sync parser
+        run: npm test
+
       - name: Build Vue site
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_REPO_URL: https://github.com/${{ github.repository }}
         run: npm run build
 
       - name: Upload Pages artifact

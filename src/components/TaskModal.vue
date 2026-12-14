@@ -145,8 +145,23 @@ function onBackdropClick(e: MouseEvent) {
         </div>
       </div>
 
-      <div class="flex items-center justify-between border-t border-gray-200 px-5 py-3 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-        <span class="mono">更新于 {{ task.updatedAt }}</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 px-5 py-3 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="mono">更新于 {{ task.updatedAt }}</span>
+          <a
+            v-if="task.issueUrl"
+            :href="task.issueUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-brand-700 hover:underline dark:text-brand-400"
+          >
+            {{
+              task.status === "active" && !task.assignee
+                ? `去 Issue #${task.issueNumber} 回复 /claim 认领 ↗`
+                : `查看 Issue #${task.issueNumber} ↗`
+            }}
+          </a>
+        </div>
         <button
           type="button"
           class="rounded-md border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"

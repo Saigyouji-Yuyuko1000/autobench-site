@@ -1,0 +1,59 @@
+name: 发布任务
+description: 在 AutoBench 任务板上发布一条新任务
+title: "[Task] "
+labels:
+  - task
+  - status:active
+body:
+  - type: dropdown
+    id: status
+    attributes:
+      label: 状态
+      options:
+        - 进行中
+        - 已完成
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: target_repo
+    attributes:
+      label: 目标仓库
+      placeholder: https://github.com/Prism-Shadow/penguin-harness-autobench
+    validations:
+      required: true
+  - type: input
+    id: assignee
+    attributes:
+      label: 认领人
+      description: 选填，填写 GitHub 用户名（如 @ussumer），未认领可留空
+      placeholder: "@username"
+  - type: textarea
+    id: summary
+    attributes:
+      label: 背景与目标
+      placeholder: 说明任务背景与要解决的核心问题
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 具体工作项与目标
+      description: 选填，每行一条，可用 1. / 2. / 3. 编号
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: 阶段产物
+      description: 可写一段话，或每行一条列出清晰产物
+      placeholder: 说明本阶段落地什么结果、带来什么实际作用
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: 参考资料
+      description: 选填，每行一条，支持 [标题](URL) 或纯 URL
+      placeholder: "[Benchmarks' Last Exam](https://benchmarks-last-exam.com/)"
