@@ -116,7 +116,7 @@ watchEffect(() => {
       </p>
       <ul>
         <li>
-          <strong>Probe A · 题目与评分器质量审计</strong>：负责审计题目本身靠不靠谱、评分器判得准不准，系统排查题面歧义、参考答案错误、判分误杀以及环境或断言漏洞。
+          <strong>Probe A · 题目与评分器质量审计</strong>：一方面审计题目与 Rubric 是否真正贴合我们想测的目标能力，另一方面检查题目本身靠不靠谱、评分器判得准不准，系统排查题面歧义、参考答案错误、判分误杀以及环境或断言漏洞。
         </li>
         <li>
           <strong>Probe B · 抗饱和度与模型区分度检验</strong>：负责衡量这套 Benchmark 对前沿模型还有没有提升空间，以及不同能力梯度的模型能否稳定拉开差距。
@@ -131,7 +131,7 @@ watchEffect(() => {
         抽题审查前，Judge 会先对公共评分器、子任务计分区间和汇总逻辑做一次快速核查，确认不存在致命的系统性错误——例如 <cite class="paper">TableBench</cite> 文本评分器返回 0–100 分，总分公式却直接加上 0–1 的可视化通过率，导致全答对总分异常。只要两次独立复现全局失效，就直接判 <strong>R</strong> 停审。
       </p>
       <p>
-        全局核查通过后，先由 Auto Research 结合领域资料与知识库预先冻结本领域的检查项、首抽题数 <code>m₁</code>、累计上限 <code>m₂</code> 与随机种子。抽出的每道题从三个并列维度独立审查并留存证据：<strong>题目有效性</strong>核对题面清晰度、可解性与参考答案，<strong>评分器有效性</strong>核对能否放行等价好解并拦住关键错误，<strong>领域扩展项</strong>补查该赛道特有的关键约束。按题号合并时，任一维度确认实质缺陷记 1 道 <strong>R</strong>，否则有关键项未查清记 1 道 <strong>D</strong>，其余记 1 道 <strong>A</strong>，同一道题查出多处错误也只计一次。
+        全局核查通过后，先由 Auto Research 结合领域资料与知识库预先冻结本领域的检查项、首抽题数 <code>m₁</code>、累计上限 <code>m₂</code> 与随机种子。抽出的每道题从三个并列维度独立审查并留存证据：<strong>题目有效性</strong>核对题目是否贴合目标考察能力，以及题面清晰度、可解性与参考答案是否正确；<strong>评分器有效性</strong>核对 Rubric 与判分逻辑是否对准目标能力、能否放行等价好解并拦住关键错误；<strong>领域扩展项</strong>补查该赛道特有的关键约束。按题号合并时，任一维度确认实质缺陷记 1 道 <strong>R</strong>，否则有关键项未查清记 1 道 <strong>D</strong>，其余记 1 道 <strong>A</strong>，同一道题查出多处错误也只计一次。
       </p>
       <p>
         汇总到整榜时，假设共抽审 <code>m</code> 题，其中确认缺陷 <code>r</code> 题、未决 <code>d</code> 题。全量普查直接取区间 <code class="whitespace-nowrap">[r/N, (r+d)/N]</code>；随机抽审则按单边显著性 <code class="whitespace-nowrap">α = 0.025</code> 计算双侧 95% Clopper–Pearson 精确二项区间 <code class="whitespace-nowrap">[L, U]</code>——下界 <code class="whitespace-nowrap">L = Beta⁻¹(α; r, m−r+1)</code> 仅计入铁证 <code>r</code> 题，上界 <code class="whitespace-nowrap">U = Beta⁻¹(1−α; r+d+1, m−r−d)</code> 将 <code>r+d</code> 题全部按缺陷计入，<code class="whitespace-nowrap">r = 0</code> 时取 <code class="whitespace-nowrap">L = 0</code>，<code class="whitespace-nowrap">r+d = m</code> 时取 <code class="whitespace-nowrap">U = 1</code>。最终对照 20% 红线落档：
