@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
 import {
-  NEW_TASK_ISSUE_URL,
   TASKS,
   type TaskItem,
   type TaskStatus,
@@ -44,19 +43,10 @@ function setPage(status: TaskStatus, next: number) {
 <template>
   <section id="board" class="scroll-mt-20">
     <!-- Clean Minimal Header -->
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
+    <div class="pb-6">
       <h1 class="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
         任务板
       </h1>
-
-      <a
-        :href="NEW_TASK_ISSUE_URL"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex h-9 items-center rounded-md border border-gray-200 bg-white px-3 text-xs font-medium text-gray-900 shadow-2xs transition-colors hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
-      >
-        发布任务 ↗
-      </a>
     </div>
 
     <!-- 2-Column Board (进行中 & 已完成) -->
