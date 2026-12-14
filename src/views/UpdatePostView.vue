@@ -125,9 +125,6 @@ watchEffect(() => {
 
       <h4>Probe A：审计题目与评分器质量</h4>
       <p>
-        Probe A 的核心方法借鉴了两项代表性工作：<cite class="paper">Benchmarks' Last Exam</cite> 提出的单题 A / D / R 三级裁决与双侧 95% Clopper–Pearson 统计口径，以及 <cite class="paper">Epoch AI Benchmark Reviews</cite> 采用的 20% 整榜缺陷门槛。
-      </p>
-      <p>
         抽题审查前，Judge 会先对公共评分器、子任务计分区间和汇总逻辑做一次快速核查，确认不存在致命的系统性错误——例如 <cite class="paper">TableBench</cite> 文本评分器返回 0–100 分，总分公式却直接加上 0–1 的可视化通过率，导致全答对总分异常。只要两次独立复现全局失效，就直接判 <strong>R</strong> 停审。
       </p>
       <p>
