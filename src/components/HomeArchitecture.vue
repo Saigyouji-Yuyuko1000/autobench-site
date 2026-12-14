@@ -158,11 +158,11 @@
             x="426"
             y="81"
             font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-            font-size="13.2"
+            font-size="13.5"
             font-weight="700"
             fill="#1e293b"
           >
-            Textual Spec · 纯文本开放积木
+            纯文本造题流程
           </text>
           <rect x="426" y="94" width="72" height="22" rx="4" fill="#f1f5f9" />
           <text
@@ -360,7 +360,7 @@
           font-weight="600"
           fill="#0f766e"
         >
-          V0 读框 / V1+ 修订
+          V0 初建 / V1+ 修订
         </text>
 
         <!-- Connector Row 2 -> Row 3 -->
