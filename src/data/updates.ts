@@ -2,7 +2,6 @@ export interface UpdatePostMeta {
   slug: string;
   date: string;
   title: string;
-  badge: string;
   readingTime: string;
   author: string;
   summary: string;
@@ -13,7 +12,6 @@ export const UPDATE_POSTS: UpdatePostMeta[] = [
     slug: "2026-12-10",
     date: "2026-12-10",
     title: "AutoBench：让 AI 造出靠谱的 Benchmark，并让造题过程本身可进化",
-    badge: "项目主线",
     readingTime: "3 分钟速读",
     author: "PrismShadow / PenguinHarness",
     summary:

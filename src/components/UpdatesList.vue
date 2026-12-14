@@ -21,18 +21,11 @@ import { UPDATE_POSTS } from "../data/updates";
           </span>
 
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span
-                class="text-base font-semibold leading-snug text-gray-950 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-400"
-              >
-                {{ post.title }}
-              </span>
-              <span
-                class="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950/80 dark:text-brand-300"
-              >
-                {{ post.badge }}
-              </span>
-            </div>
+            <span
+              class="block text-base font-semibold leading-snug text-gray-950 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-400"
+            >
+              {{ post.title }}
+            </span>
             <p class="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
               {{ post.summary }}
             </p>

@@ -43,29 +43,14 @@ function onBackdropClick(e: MouseEvent) {
     <div v-if="task">
       <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-gray-200 bg-white px-5 pt-4 pb-3.5 dark:border-gray-800 dark:bg-gray-950">
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span
-              class="mono rounded px-1.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset"
-              :class="
-                task.status === 'done'
-                  ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-400/30'
-                  : 'bg-brand-50 text-brand-700 ring-brand-600/20 dark:bg-brand-950/70 dark:text-brand-300 dark:ring-brand-400/30'
-              "
-            >
-              {{ task.track }}
-            </span>
-            <span class="mono text-xs font-medium text-gray-500 dark:text-gray-400">
-              {{ task.repoName }}
-            </span>
-            <span class="text-xs text-gray-500 dark:text-gray-400">
-              {{ task.status === "active" ? "进行中" : "已完成" }}
-            </span>
-            <span
-              v-if="task.assignee"
-              class="mono rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
-            >
-              @{{ task.assignee }}
-            </span>
+          <div class="mono flex flex-wrap items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+            <span>{{ task.repoName }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ task.status === "active" ? "进行中" : "已完成" }}</span>
+            <template v-if="task.assignee">
+              <span aria-hidden="true">·</span>
+              <span class="text-gray-700 dark:text-gray-300">@{{ task.assignee }}</span>
+            </template>
           </div>
           <h3 class="mt-1.5 text-base font-semibold leading-snug text-gray-950 dark:text-white">
             {{ task.title }}

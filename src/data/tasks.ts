@@ -1,5 +1,4 @@
 export type TaskStatus = "active" | "done";
-export type TaskTrack = "Plugin" | "Judge" | "KB";
 
 export interface TaskRef {
   label: string;
@@ -9,7 +8,6 @@ export interface TaskRef {
 export interface TaskItem {
   slug: string;
   status: TaskStatus;
-  track: TaskTrack;
   title: string;
   repoName: string;
   targetRepo: string;
@@ -29,7 +27,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "plugin-usability-autoresearch",
     status: "active",
-    track: "Plugin",
     title: "优化 AutoBench 插件可用性并融合前沿 AutoResearch 进化范式",
     repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
@@ -57,7 +54,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "judge-rules-stability",
     status: "active",
-    track: "Judge",
     title: "设计 AutoBench Judge 评审规则并通过实验验证判定稳定性",
     repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
@@ -90,7 +86,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "kb-targeted-ir",
     status: "active",
-    track: "KB",
     title: "优化知识库结构并扩充面向明确 Target 的中间表示",
     repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
@@ -116,7 +111,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "kb-three-tier-foundation",
     status: "done",
-    track: "KB",
     title: "知识库三层基建与 atlas/ 图谱初版合入",
     repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
@@ -134,7 +128,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "plugin-v1-architecture",
     status: "done",
-    track: "Plugin",
     title: "@penguinharness/autobench 插件初版架构落地",
     repoName: "penguin-harness-autobench",
     targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
@@ -152,7 +145,6 @@ export const TASKS: TaskItem[] = [
   {
     slug: "cross-domain-benchmark-survey",
     status: "done",
-    track: "Judge",
     title: "跨领域好 / 坏 Benchmark 调研与正反候选池初筛",
     repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
