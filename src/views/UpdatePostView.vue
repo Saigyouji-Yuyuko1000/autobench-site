@@ -3,6 +3,7 @@ import { computed, watchEffect } from "vue";
 import { useRoute } from "vue-router";
 import { findPostBySlug } from "../data/updates";
 import Fig1Architecture from "../components/figures/Fig1Architecture.vue";
+import AutoResearchPromptPost from "../components/posts/AutoResearchPromptPost.vue";
 
 const route = useRoute();
 const post = computed(() => findPostBySlug(String(route.params.slug || "")));
@@ -26,6 +27,8 @@ watchEffect(() => {
     <div v-if="!post" class="py-16 text-center text-sm text-gray-500 dark:text-gray-400">
       未找到对应的更新日志。
     </div>
+
+    <AutoResearchPromptPost v-else-if="post.slug === 'autoresearch-prompts'" :post="post" />
 
     <article v-else class="blog-prose">
       <header class="mb-9 border-b border-gray-200 pb-7 dark:border-gray-800">

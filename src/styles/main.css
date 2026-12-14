@@ -119,6 +119,14 @@
   @apply rounded bg-gray-100 px-1.5 py-0.5 text-[0.87em] text-gray-900 dark:bg-gray-800 dark:text-gray-100;
 }
 
+.blog-prose pre {
+  @apply m-0 overflow-x-auto p-4 text-[12.5px] leading-[1.7] whitespace-pre-wrap break-words text-gray-800 dark:text-gray-200;
+}
+
+.blog-prose pre code {
+  @apply rounded-none bg-transparent p-0 text-inherit;
+}
+
 .blog-prose .callout {
   @apply my-6 border-l-[3px] border-brand-500 pl-4 text-[15px] text-gray-600 dark:text-gray-300;
 }
