@@ -3,7 +3,6 @@ import { computed, watchEffect } from "vue";
 import { useRoute } from "vue-router";
 import { findPostBySlug } from "../data/updates";
 import Fig1Architecture from "../components/figures/Fig1Architecture.vue";
-import Fig2KnowledgePyramid from "../components/figures/Fig2KnowledgePyramid.vue";
 import Fig3JudgeLoop from "../components/figures/Fig3JudgeLoop.vue";
 
 const route = useRoute();
@@ -71,20 +70,10 @@ watchEffect(() => {
         </figcaption>
       </figure>
 
-      <h3>1.1 面向 Agent 的知识库：从原始论文到深读 Notes 再到 Metadata 图谱</h3>
+      <h3>1.1 面向 Agent 的知识库</h3>
       <p>
-        要让 AI 自动造好 Benchmark、还能把关质量，第一步是给它搭一个检索高效且职责清晰的“外脑”。我们目前的知识库自底向上逐层压缩：底层沉淀<strong>原始论文与开源资产</strong>；中层提炼出<strong>深读 Notes 与实战经验</strong>，并按职责拆成<strong>造题 Notes</strong> 与<strong>评审 Notes</strong> 互不干扰；顶层进一步浓缩为机器可读的 <strong>Metadata 与检索索引</strong>。Agent 查阅时正好自顶向下——先通过顶层 Metadata 快速定位方向和管线，再按需下钻阅读对应视角的深读 Notes，必要时回溯底层原始论文。后续我们也会持续优化知识库结构与中间表示，每次优化先明确服务的 Agent Target 再动手迭代。
+        要让 AI 能通过 Auto Research 设计出靠谱的造题与评审方案，第一步是给它搭一个检索高效的知识库。我们把已有资料按粒度逐层沉淀：底层保留<strong>原始论文</strong>，中层提炼出覆盖造题与评审实践的<strong>深读 Notes</strong>，顶层浓缩为面向 Agent 检索的 <strong>Metadata</strong>。Agent 查阅时自顶向下——先通过 Metadata 快速筛选相关领域、Pipeline 与 Judge 线索，再按需下钻阅读对应 Notes 或回溯原文。这套结构目前仍在持续演进，后续会围绕明确的 Agent Target 进一步补充中间表示。
       </p>
-
-      <!-- Figure 2 -->
-      <figure>
-        <div class="acl-canvas">
-          <Fig2KnowledgePyramid />
-        </div>
-        <figcaption>
-          <strong>Figure 2: 当前知识库分层结构。</strong>自底向上逐层浓缩：底层收录原始论文、代码与数据集；中层沉淀深读 Notes，将造题视角与评审视角分开存放、互不干扰；顶层提炼为机器可读的 Metadata 与检索索引，供 Agent 自顶向下快速定位并按需下钻。
-        </figcaption>
-      </figure>
 
       <h3>1.2 让“造 Benchmark 的过程”本身可进化</h3>
       <p>不同类型 Benchmark 的造题门道完全不同，很难靠同一套固定流程覆盖所有赛道。举三个典型例子：</p>
@@ -140,13 +129,13 @@ watchEffect(() => {
         </li>
       </ul>
 
-      <!-- Figure 3 -->
+      <!-- Figure 2 -->
       <figure>
         <div class="acl-canvas">
           <Fig3JudgeLoop />
         </div>
         <figcaption>
-          <strong>Figure 3: Judge《评审总纲》与各领域偏序插入闭环。</strong>左侧通过 Auto Research 结合知识库生成整代冻结的评审细则；中间按 50% 实跑检验与 50% Multi-Agent Review 独立计分；右侧将第 <code>t</code> 轮流程产出的 Bench 匿名插入对应领域由好到坏的偏序列表，决定沿用本轮流程还是回退历史最优。
+          <strong>Figure 2: Judge《评审总纲》与各领域偏序插入闭环。</strong>左侧通过 Auto Research 结合知识库生成整代冻结的评审细则；中间按 50% 实跑检验与 50% Multi-Agent Review 独立计分；右侧将第 <code>t</code> 轮流程产出的 Bench 匿名插入对应领域由好到坏的偏序列表，决定沿用本轮流程还是回退历史最优。
         </figcaption>
       </figure>
 
