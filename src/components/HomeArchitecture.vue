@@ -52,17 +52,6 @@
             <path d="M 0 1.4 L 8.6 5 L 0 8.6 z" fill="#0f766e" />
           </marker>
           <marker
-            id="ha-teal-soft"
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="5.5"
-            markerHeight="5.5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1.5 L 8.6 5 L 0 8.5 z" fill="#14b8a6" />
-          </marker>
-          <marker
             id="ha-slate"
             viewBox="0 0 10 10"
             refX="8"
@@ -118,7 +107,7 @@
         <!-- Super Agent -> Meta Agent -->
         <line x1="372" y1="66" x2="372" y2="94" stroke="#2f64ea" stroke-width="1.8" marker-end="url(#ha-blue)" />
 
-        <!-- ROW 2: 知识库 <-> 流程进化 Meta Agent -> 可进化造题蓝图 -->
+        <!-- ROW 2: 知识库 <- - -> 流程进化 Meta Agent -> 可进化造题 Spec -->
         <g filter="url(#home-arch-shadow)">
           <rect x="44" y="100" width="160" height="44" rx="9" fill="#ffffff" stroke="#5eead4" stroke-width="1.5" />
           <g
@@ -145,13 +134,15 @@
           </text>
         </g>
 
+        <!-- Unified Dashed KB Link #1: 知识库 <- - -> Meta Agent -->
         <line
           x1="211"
           y1="122"
           x2="241"
           y2="122"
           stroke="#0f766e"
-          stroke-width="1.7"
+          stroke-width="1.6"
+          stroke-dasharray="4,3"
           marker-start="url(#ha-teal)"
           marker-end="url(#ha-teal)"
         />
@@ -207,10 +198,10 @@
           </text>
         </g>
 
-        <!-- 可进化造题蓝图 -> 并行造题流水线 -->
+        <!-- 可进化造题 Spec -> 并行造题流水线 -->
         <line x1="621" y1="144" x2="621" y2="172" stroke="#2f64ea" stroke-width="1.8" marker-end="url(#ha-blue)" />
 
-        <!-- ROW 3: 并行造题流水线 -->
+        <!-- ROW 3: 并行造题流水线 (Pipeline Agent fanning out to ×N 造题子 Agent) -->
         <rect x="44" y="178" width="660" height="104" rx="11" fill="#f8fafc" stroke="#dbe3ee" stroke-width="1.2" />
         <text
           x="58"
@@ -223,7 +214,7 @@
           并行造题流水线
         </text>
         <text
-          x="688"
+          x="690"
           y="196"
           text-anchor="end"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
@@ -231,129 +222,140 @@
           font-weight="700"
           fill="#184bd7"
         >
-          ×N 造题 Agent 并行合成
+          ×N 并行合成
         </text>
 
-        <!-- Serial prep -->
-        <rect x="58" y="217" width="88" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3" />
+        <!-- Pipeline Agent (Expands Spec, Cleans/Mines, Fans Out) -->
+        <rect x="56" y="207" width="110" height="58" rx="8" fill="#ffffff" stroke="#477dfb" stroke-width="1.4" />
         <text
-          x="102"
-          y="241.5"
+          x="111"
+          y="231"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="12"
+          font-size="12.2"
           font-weight="700"
-          fill="#0f172a"
+          fill="#184bd7"
         >
-          清洗与挖题
+          Pipeline Agent
+        </text>
+        <text
+          x="111"
+          y="250"
+          text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
+          font-size="10.8"
+          font-weight="500"
+          fill="#475569"
+        >
+          清洗挖题与分发
         </text>
 
-        <!-- 1-to-3 Fan-out Fork into 3 Parallel Agent Lanes -->
-        <line x1="146" y1="237" x2="158" y2="237" stroke="#477dfb" stroke-width="1.5" />
+        <!-- 1-to-3 Fan-out Fork from Pipeline Agent into 3 Parallel Sub-Agent Lanes -->
+        <line x1="166" y1="236" x2="176" y2="236" stroke="#477dfb" stroke-width="1.5" />
         <path
-          d="M 158 237 L 158 230 Q 158 226 162 226 L 176 226"
+          d="M 176 236 L 176 230 Q 176 226 180 226 L 190 226"
           fill="none"
           stroke="#2f64ea"
           stroke-width="1.5"
           marker-end="url(#ha-blue-sm)"
         />
         <path
-          d="M 158 237 L 158 251 Q 158 255 162 255 L 185 255"
+          d="M 176 236 L 176 251 Q 176 255 180 255 L 199 255"
           fill="none"
           stroke="#477dfb"
           stroke-width="1.4"
           marker-end="url(#ha-blue-sm)"
         />
         <path
-          d="M 158 237 L 158 261 Q 158 265 162 265 L 194 265"
+          d="M 176 236 L 176 261 Q 176 265 180 265 L 208 265"
           fill="none"
           stroke="#7aa2f7"
           stroke-width="1.3"
           marker-end="url(#ha-blue-sm)"
         />
 
-        <!-- 3 Clearly Stepped Parallel Agent Lanes -->
-        <rect x="202" y="226" width="486" height="42" rx="8" fill="#e8f0fe" stroke="#93c5fd" stroke-width="1.2" />
-        <rect x="193" y="216" width="486" height="42" rx="8" fill="#f5f8ff" stroke="#7aa2f7" stroke-width="1.3" />
-        <rect x="184" y="206" width="486" height="42" rx="8" fill="#ffffff" stroke="#2f64ea" stroke-width="1.5" />
+        <!-- 3 Clearly Stepped Parallel Sub-Agent Lanes -->
+        <rect x="215" y="226" width="475" height="42" rx="8" fill="#e8f0fe" stroke="#93c5fd" stroke-width="1.2" />
+        <rect x="206" y="216" width="475" height="42" rx="8" fill="#f5f8ff" stroke="#7aa2f7" stroke-width="1.3" />
+        <rect x="197" y="206" width="475" height="42" rx="8" fill="#ffffff" stroke="#2f64ea" stroke-width="1.5" />
 
-        <!-- Dedicated 造题 Agent lead block inside the parallel lane -->
-        <g transform="translate(194, 219)" fill="none" stroke="#184bd7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Dedicated 造题子 Agent lead inside parallel lane -->
+        <g transform="translate(206, 219)" fill="none" stroke="#184bd7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="1" y="3" width="14" height="10" rx="2.5" />
           <line x1="8" y1="0.5" x2="8" y2="3" />
           <circle cx="5.5" cy="8" r="1" fill="#184bd7" stroke="none" />
           <circle cx="10.5" cy="8" r="1" fill="#184bd7" stroke="none" />
         </g>
         <text
-          x="215"
+          x="226"
           y="231.5"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11.8"
+          font-size="11.6"
           font-weight="700"
           fill="#184bd7"
         >
-          造题 Agent
+          造题子 Agent
         </text>
-        <line x1="286" y1="214" x2="286" y2="240" stroke="#dbeafe" stroke-width="1.2" />
+        <line x1="306" y1="214" x2="306" y2="240" stroke="#dbeafe" stroke-width="1.2" />
 
-        <rect x="295" y="212" width="80" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="314" y="212" width="74" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="335"
+          x="351"
           y="231.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11.6"
+          font-size="11.4"
           font-weight="700"
           fill="#153da9"
         >
           设计题面
         </text>
 
-        <text x="383" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">
+        <text x="395" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">
           →
         </text>
 
-        <rect x="391" y="212" width="88" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="402" y="212" width="84" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="435"
+          x="444"
           y="231.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11.6"
+          font-size="11.4"
           font-weight="700"
           fill="#153da9"
         >
           构建判分器
         </text>
 
-        <text x="487" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">
+        <text x="493" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">
           →
         </text>
 
-        <rect x="495" y="212" width="80" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="500" y="212" width="74" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="535"
+          x="537"
           y="231.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11.6"
+          font-size="11.4"
           font-weight="700"
           fill="#153da9"
         >
           封装环境
         </text>
 
-        <text x="583" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#0f766e">
+        <text x="581" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#0f766e">
           →
         </text>
 
-        <rect x="591" y="212" width="70" height="30" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+        <rect x="588" y="212" width="74" height="30" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
         <text
-          x="626"
+          x="625"
           y="231.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11.6"
+          font-size="11.4"
           font-weight="700"
           fill="#0f766e"
         >
@@ -406,14 +408,15 @@
           </text>
         </g>
 
-        <!-- Clean Subtle Dashed Connection: 知识库 -> 独立偏序 Judge -->
+        <!-- Unified Dashed KB Link #2: 知识库 <- - -> 独立偏序 Judge -->
         <path
-          d="M 44 122 L 28 122 Q 20 122 20 130 L 20 370 Q 20 378 28 378 L 545 378 Q 553 378 553 370 L 553 364"
+          d="M 37 122 L 26 122 Q 20 122 20 128 L 20 372 Q 20 378 26 378 L 547 378 Q 553 378 553 372 L 553 365"
           fill="none"
-          stroke="#14b8a6"
-          stroke-width="1.4"
+          stroke="#0f766e"
+          stroke-width="1.6"
           stroke-dasharray="4,3"
-          marker-end="url(#ha-teal-soft)"
+          marker-start="url(#ha-teal)"
+          marker-end="url(#ha-teal)"
         />
 
         <!-- Outer Closed-Loop Feedback Rail: Judge -> directly into Super Agent right edge -->
