@@ -54,7 +54,11 @@ watchEffect(() => {
       </p>
 
       <p>
-        过去大多数自动造榜工作，往往是针对某一个特定领域的 Benchmark 生产，人工 design 一套专门的生产流程。AutoBench 的核心思路是<strong>用 Auto Research 的方式把这套流程 design 的过程自动化</strong>，同时<strong>根据实际造出 Benchmark 的效果好坏，持续进化自己造 Benchmark 的过程</strong>。围绕这个闭环，我们把整套系统拆成<strong>三块彼此解耦的能力</strong>：<strong>面向 Agent 的知识库</strong>、<strong>可进化的造题 Spec 与并行流水线</strong>，以及<strong>负责验收并衡量流程有没有变强的独立偏序 Judge</strong>。
+        针对第一个问题，过去大多数自动造榜工作往往是针对某一个特定领域，人工 design 一套专门的生产流程，换到新赛道仍需要重新设计。AutoBench 的思路是<strong>用 Auto Research 的方式把流程 design 的过程自动化</strong>——依托<strong>面向 Agent 的知识库</strong>，先自动调研并生成适配当前领域的<strong>可进化造题 Spec</strong>，再交给<strong>并行流水线</strong>批量合成 Benchmark，并在后续轮次中不断进化造题流程本身。
+      </p>
+
+      <p>
+        针对第二个问题，我们引入了一套独立隔离的<strong>偏序 Judge</strong>，通过实跑检验、Multi-Agent Review 与各领域由好到坏的偏序插入机制，系统排查坏题、判分误杀与环境作弊漏洞，并给出本轮 Benchmark 在该领域序列中的相对位置与诊断报告。这份反馈不仅用来验收题目质量，也直接检验这一轮流程改进有没有让 Benchmark 变好，从而驱动造题过程持续自我进化。
       </p>
 
       <!-- Figure 1 -->
