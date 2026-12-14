@@ -81,6 +81,10 @@
   @apply mt-8 mb-2.5 text-[17px] font-semibold text-gray-950 dark:text-white;
 }
 
+.blog-prose h4 {
+  @apply mt-6 mb-2 text-[15.5px] font-semibold text-gray-950 dark:text-white;
+}
+
 .blog-prose p {
   @apply my-3.5;
 }

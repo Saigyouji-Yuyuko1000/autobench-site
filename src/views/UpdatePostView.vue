@@ -59,7 +59,7 @@ watchEffect(() => {
       </p>
 
       <p>
-        针对第二个问题，我们引入了一套独立隔离的<strong>偏序 Judge</strong>，通过实跑检验、Multi-Agent Review 与各领域由好到坏的偏序插入机制，系统排查坏题、判分误杀与环境作弊漏洞，并给出本轮 Benchmark 在该领域序列中的相对位置与诊断报告。这份反馈不仅用来验收题目质量，也直接检验这一轮流程改进有没有让 Benchmark 变好，从而驱动造题过程持续自我进化。
+        针对第二个问题，我们引入了一套独立隔离的<strong>偏序 Judge</strong>，围绕题目与评分器质量审计、抗饱和度与区分度检验以及各领域参考列表，系统排查坏题、判分误杀与环境作弊漏洞，并给出本轮 Benchmark 的档位定位与诊断报告。这份反馈不仅用来验收题目质量，也直接检验这一轮流程改进有没有让 Benchmark 变好，从而驱动造题过程持续自我进化。
       </p>
 
       <!-- Figure 1 -->
@@ -111,8 +111,121 @@ watchEffect(() => {
       </p>
 
       <h3>1.3 Judge 思路</h3>
-      <div class="my-5 rounded-lg border border-dashed border-gray-300 bg-gray-50/70 px-5 py-4 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-400">
-        待补充：Judge 评审方案与实验验证正在迭代设计中，定稿后将在此更新。
+      <p>
+        为了避免一个黑盒总分掩盖不同维度的问题，我们的 Judge 采用 <strong>ADR 三档裁决框架</strong>——对每项独立检验分别给出 <strong>A 接受</strong>、<strong>D 存疑</strong> 或 <strong>R 拒收</strong> 的明确结论，并拆成两个彼此独立的 Probe：
+      </p>
+      <ul>
+        <li>
+          <strong>Probe A · 题目与评分器质量审计</strong>：负责审计题目本身靠不靠谱、评分器判得准不准，系统排查题面歧义、参考答案错误、判分误杀以及环境或断言漏洞。
+        </li>
+        <li>
+          <strong>Probe B · 抗饱和度与模型区分度检验</strong>：负责衡量这套 Benchmark 对前沿模型还有没有提升空间，以及不同能力梯度的模型能否稳定拉开差距。
+        </li>
+      </ul>
+
+      <h4>Probe A：审计题目与评分器质量</h4>
+      <p>
+        Probe A 的核心方法借鉴了两项代表性工作：<cite class="paper">Benchmarks' Last Exam</cite> 提出的单题 A / D / R 三级裁决与双侧 95% Clopper–Pearson 统计口径，以及 <cite class="paper">Epoch AI Benchmark Reviews</cite> 采用的 20% 整榜缺陷门槛。
+      </p>
+      <p>
+        抽题审查前，Judge 会先对公共评分器、子任务计分区间和汇总逻辑做一次快速核查，确认不存在致命的系统性错误——例如 <cite class="paper">TableBench</cite> 文本评分器返回 0–100 分，总分公式却直接加上 0–1 的可视化通过率，导致全答对总分异常。只要两次独立复现全局失效，就直接判 <strong>R</strong> 停审。
+      </p>
+      <p>
+        全局核查通过后，先由 Auto Research 结合领域资料与知识库预先冻结本领域的检查项、首抽题数 <code>m₁</code>、累计上限 <code>m₂</code> 与随机种子。抽出的每道题从三个并列维度独立审查并留存证据：<strong>题目有效性</strong>核对题面清晰度、可解性与参考答案，<strong>评分器有效性</strong>核对能否放行等价好解并拦住关键错误，<strong>领域扩展项</strong>补查该赛道特有的关键约束。按题号合并时，任一维度确认实质缺陷记 1 道 <strong>R</strong>，否则有关键项未查清记 1 道 <strong>D</strong>，其余记 1 道 <strong>A</strong>，同一道题查出多处错误也只计一次。
+      </p>
+      <p>
+        汇总到整榜时，假设共抽审 <code>m</code> 题，其中确认缺陷 <code>r</code> 题、未决 <code>d</code> 题。全量普查直接取区间 <code class="whitespace-nowrap">[r/N, (r+d)/N]</code>；随机抽审则按单边显著性 <code class="whitespace-nowrap">α = 0.025</code> 计算双侧 95% Clopper–Pearson 精确二项区间 <code class="whitespace-nowrap">[L, U]</code>——下界 <code class="whitespace-nowrap">L = Beta⁻¹(α; r, m−r+1)</code> 仅计入铁证 <code>r</code> 题，上界 <code class="whitespace-nowrap">U = Beta⁻¹(1−α; r+d+1, m−r−d)</code> 将 <code>r+d</code> 题全部按缺陷计入，<code class="whitespace-nowrap">r = 0</code> 时取 <code class="whitespace-nowrap">L = 0</code>，<code class="whitespace-nowrap">r+d = m</code> 时取 <code class="whitespace-nowrap">U = 1</code>。最终对照 20% 红线落档：
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>整榜缺陷率区间 <code>[L, U]</code></th>
+              <th>Probe A 结论</th>
+              <th>判定含义与后续动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="whitespace-nowrap"><code>U &lt; 20%</code></td>
+              <td class="whitespace-nowrap"><strong>A · 接受</strong></td>
+              <td>即使把所有存疑题都算坏题，95% 置信度下整榜缺陷率仍低于 20%，直接定档停止。</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap"><code>L ≥ 20%</code></td>
+              <td class="whitespace-nowrap"><strong>R · 拒收</strong></td>
+              <td>仅算已确认的坏题，95% 置信度下缺陷率已达到 20%，直接定档停止。</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap"><code>L &lt; 20% ≤ U</code></td>
+              <td class="whitespace-nowrap"><strong>D · 存疑</strong></td>
+              <td>首轮未达上限则沿原随机顺序补抽至 <code>m₂</code> 合并重算一次，仍跨界则定为 D。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        我们在 4 个已有外部审计结论的公开 Bench 上做了初步盲测，屏蔽原档标签与历史结论后由模型独立重审，其中 3 个复现了原档：
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>评审对象</th>
+              <th>来源与原档</th>
+              <th>抽审</th>
+              <th>R / D</th>
+              <th>缺陷率区间</th>
+              <th>本次</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="whitespace-nowrap"><strong>GraphWalks 修订版</strong></td>
+              <td class="whitespace-nowrap">Epoch AI · A</td>
+              <td class="whitespace-nowrap">24 / 1,150</td>
+              <td class="whitespace-nowrap">0 / 0</td>
+              <td class="whitespace-nowrap">0%–16.69%</td>
+              <td class="whitespace-nowrap"><strong>A</strong></td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap"><strong>AutomationBench 1.0.6</strong></td>
+              <td class="whitespace-nowrap">BLE · R</td>
+              <td class="whitespace-nowrap">20 / 600</td>
+              <td class="whitespace-nowrap">19 / 1</td>
+              <td class="whitespace-nowrap">72.07%–100%</td>
+              <td class="whitespace-nowrap"><strong>R</strong></td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap"><strong>TableBench 总分</strong></td>
+              <td class="whitespace-nowrap">源码审计 · R</td>
+              <td class="whitespace-nowrap">全局停审</td>
+              <td class="whitespace-nowrap">—</td>
+              <td class="whitespace-nowrap">[1, 1]</td>
+              <td class="whitespace-nowrap"><strong>R</strong></td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap"><strong>τ²-Bench Retail v1.0.1</strong></td>
+              <td class="whitespace-nowrap">arXiv:2607.02577 · D</td>
+              <td class="whitespace-nowrap">20 / 114</td>
+              <td class="whitespace-nowrap">20 / 0</td>
+              <td class="whitespace-nowrap">80.32%–100%</td>
+              <td class="whitespace-nowrap"><strong>R</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        唯一的分歧出在 <code>τ²-Bench Retail</code>：原论文统计的是单模型实际轨迹里的错判率，而本次静态源码审查抓出了评分器只校验数据库终态、不校验最终回复中物流单号正误的漏检漏洞，因此从原档 D 落到了 R。接下来我们会在各领域整理好的参考清单上开展留一法验证——先把被测 Bench 从参考列表中抽走再匿名测回原档位，重点验证跨领域覆盖度与多次重测下的稳定性。
+      </p>
+
+      <h4>Probe B：抗饱和度与模型区分度</h4>
+      <div class="my-4 rounded-lg border border-dashed border-gray-300 bg-gray-50/70 px-5 py-4 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-400">
+        待补充：基于多模型同口径实测的抗饱和度、区分度指标及 ADR 落档方案正在实验校准中，定稿后将在此更新。
       </div>
 
       <!-- SECTION 2: WHAT WE HAVE DONE -->
