@@ -225,29 +225,18 @@
           ×N 并行合成
         </text>
 
-        <!-- Pipeline Agent (Expands Spec, Cleans/Mines, Fans Out) -->
-        <rect x="56" y="207" width="110" height="58" rx="8" fill="#ffffff" stroke="#477dfb" stroke-width="1.4" />
+        <!-- Pipeline Agent (Expands & Dispatches Spec to Parallel Sub-Agents) -->
+        <rect x="56" y="216" width="110" height="40" rx="8" fill="#ffffff" stroke="#477dfb" stroke-width="1.4" />
         <text
           x="111"
-          y="231"
+          y="240.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="12.2"
+          font-size="12.5"
           font-weight="700"
           fill="#184bd7"
         >
           Pipeline Agent
-        </text>
-        <text
-          x="111"
-          y="250"
-          text-anchor="middle"
-          font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="10.8"
-          font-weight="500"
-          fill="#475569"
-        >
-          清洗挖题与分发
         </text>
 
         <!-- 1-to-3 Fan-out Fork from Pipeline Agent into 3 Parallel Sub-Agent Lanes -->
