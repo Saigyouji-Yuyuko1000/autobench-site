@@ -75,6 +75,30 @@ export const TASKS: TaskItem[] = [
     ],
   },
   {
+    slug: "cross-domain-benchmark-pool",
+    status: "active",
+    title: "构建跨领域好 / 坏 Benchmark 评测集与偏序验证标尺",
+    repoName: "penguin-harness-autobench",
+    targetRepo: "https://github.com/Prism-Shadow/penguin-harness-autobench",
+    assignee: "ussumer",
+    summary:
+      "围绕 Judge 评审规则的实验验证需求，系统调研并筛选跨领域的正反公开 Benchmark，明确高质量洁净集与典型缺陷全量集的界定口径，构建可用于检验 Judge 区分力与稳定性的偏序验证标尺。",
+    steps: [
+      "梳理主流 Benchmark 的典型失效模式，覆盖已饱和、算分代码 Bug、容器与环境泄漏及隐藏规则误杀等场景，明确正反样本的入选与剔除标准。",
+      "筛选跨领域正反验证样本，分别整理缺陷全量集与逐题审计去脏后的洁净前沿子集，并补充旧版与改进版成对演进的公开 Benchmark。",
+      "与 Judge 评审规则设计并行推进，将验证标尺接入实测链路，用于检验 Judge 能否稳定拉开好坏分离度且多次重测不抖动。",
+    ],
+    deliverable:
+      "输出跨领域正反 Benchmark 验证集清单、去脏与分层口径说明，以及可供 Judge 稳定性实验直接调用的验证标尺。",
+    updatedAt: "2026-12-14",
+    refs: [
+      {
+        label: "Benchmarks' Last Exam ↗",
+        url: "https://benchmarks-last-exam.com/",
+      },
+    ],
+  },
+  {
     slug: "kb-targeted-ir",
     status: "active",
     title: "优化知识库结构并扩充面向明确 Target 的中间表示",
@@ -118,16 +142,5 @@ export const TASKS: TaskItem[] = [
       "通过该插件端到端跑通完整生产流程，基于 Harness Trace 成功生产出初版 Harness-Dev-Bench。",
     ],
     updatedAt: "2026-12-09",
-  },
-  {
-    slug: "cross-domain-benchmark-survey",
-    status: "done",
-    title: "跨领域好 / 坏 Benchmark 调研与正反候选池初筛",
-    repoName: "AutoBench-Knowledge-Base",
-    targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
-    summary:
-      "交叉梳理 Benchmarks' Last Exam、Epoch AI、BetterBench、atlas/eval.md 与 64 篇深读笔记，归纳出已饱和、算分代码 Bug、容器绕过与隐藏规则误杀 4 类典型失效模式，并整理出跨领域正反候选池与成对改进论文检索清单，为 Judge 稳定性验证提供数据基础。",
-    deliverable: "形成跨领域 Reject 全量集与 Accept 洁净前沿子集候选清单及批量改进对检索目录。",
-    updatedAt: "2026-12-10",
   },
 ];
