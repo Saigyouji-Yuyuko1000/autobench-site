@@ -1,19 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { onMounted, ref } from "vue";
 import { SITE_REPO_URL } from "../data/tasks";
 
-const route = useRoute();
-const router = useRouter();
 const isDark = ref(false);
-
 const logoSrc = `${import.meta.env.BASE_URL}penguin-logo.svg`;
-
-const activeNav = computed(() => {
-  if (route.name === "update-post") return "updates";
-  if (route.hash === "#updates") return "updates";
-  return "board";
-});
 
 function syncDarkState() {
   isDark.value = document.documentElement.classList.contains("dark");
@@ -29,17 +19,6 @@ function toggleTheme() {
   }
 }
 
-function goSection(hash: string) {
-  if (route.name === "home") {
-    const el = document.querySelector(hash);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-  }
-  router.push({ name: "home", hash });
-}
-
 onMounted(syncDarkState);
 </script>
 
@@ -47,40 +26,13 @@ onMounted(syncDarkState);
   <header
     class="sticky top-0 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/90"
   >
-    <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
       <RouterLink to="/" class="flex min-w-0 items-center gap-2.5 text-gray-950 dark:text-white">
         <img :src="logoSrc" alt="AutoBench" class="h-6 w-6 shrink-0" />
         <span class="truncate text-[15px] font-semibold tracking-tight">AutoBench</span>
       </RouterLink>
 
-      <nav class="ml-4 hidden items-center gap-1 sm:flex" aria-label="主导航">
-        <button
-          type="button"
-          class="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors"
-          :class="
-            activeNav === 'board'
-              ? 'bg-black text-white dark:bg-black dark:text-white dark:ring-1 dark:ring-gray-600'
-              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'
-          "
-          @click="goSection('#board')"
-        >
-          任务板
-        </button>
-        <button
-          type="button"
-          class="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors"
-          :class="
-            activeNav === 'updates'
-              ? 'bg-black text-white dark:bg-black dark:text-white dark:ring-1 dark:ring-gray-600'
-              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'
-          "
-          @click="goSection('#updates')"
-        >
-          更新日志
-        </button>
-      </nav>
-
-      <div class="ml-auto flex shrink-0 items-center gap-1.5">
+      <div class="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
