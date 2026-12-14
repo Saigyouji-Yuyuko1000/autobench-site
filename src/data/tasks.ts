@@ -90,31 +90,20 @@ export const TASKS: TaskItem[] = [
     deliverable:
       "在 AutoBench-Knowledge-Base 提交 PR，包含每项优化的 Target 规格清单、新增中间表示与检索工具实现、检索效果对照评测记录及全绿单测与 Lint 校验。",
     updatedAt: "2026-12-13",
-    refs: [
-      {
-        label: "Prism-Shadow/AutoBench-Knowledge-Base ↗",
-        url: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
-      },
-    ],
   },
 
   // 已完成
   {
-    slug: "kb-three-tier-foundation",
+    slug: "kb-atlas-classification-tagging",
     status: "done",
-    title: "知识库三层基建与 atlas/ 图谱初版合入",
+    title: "知识库图谱分类与 Pipeline / Judge 打标",
     repoName: "AutoBench-Knowledge-Base",
     targetRepo: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
     summary:
-      "完成三层知识库底座搭建并合入主干：底层沉淀原始论文与资产链接，中层建立双向隔离的 builder-kb 与 judge-kb 深读笔记共 64 篇，顶层构建覆盖 13 领域、189 个现役 Benchmark 与 547 条 4 维管线的结构化图谱与 abk 只读检索工具。",
-    deliverable: "AutoBench-Knowledge-Base main @ 4bb6abe，脱敏加固完成，29/29 单测与 GitHub Actions 全绿。",
+      "围绕知识库里积累的 Benchmark 与论文，建立统一的 Atlas 分类图谱，并补齐造题 Pipeline 与 Judge 评测相关的结构化打标，解决过去资料分散、只能靠人工翻找的问题。",
+    deliverable:
+      "在知识库中落地了 Atlas 分类图谱与检索工具 abk，把 13 个领域下的 189 个现役 Benchmark 归入清晰分类，并完成了 547 条造题 Pipeline 多维打标及 Judge 评测相关标注。有了这套分类和打标后，团队和 Agent 可以直接快速筛出包含造题 Pipeline 或 Judge 设计的论文，也能一眼定位尚未覆盖的方向空白。",
     updatedAt: "2026-12-09",
-    refs: [
-      {
-        label: "Prism-Shadow/AutoBench-Knowledge-Base ↗",
-        url: "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base",
-      },
-    ],
   },
   {
     slug: "plugin-v1-architecture",
@@ -126,12 +115,6 @@ export const TASKS: TaskItem[] = [
       "完成 Super / Meta / Pipeline / Judge 四角色纯文本 Skill 协作框架，采用 Docker 与 Harbor 1.0 容器挂载实现物理隔离，清理僵硬的硬编码拦截钩子与写死算分脚本。",
     deliverable: "@penguinharness/autobench main @ 54ceb1e，6/6 基础测试通过。",
     updatedAt: "2026-12-09",
-    refs: [
-      {
-        label: "Prism-Shadow/penguin-harness-autobench ↗",
-        url: "https://github.com/Prism-Shadow/penguin-harness-autobench",
-      },
-    ],
   },
   {
     slug: "cross-domain-benchmark-survey",

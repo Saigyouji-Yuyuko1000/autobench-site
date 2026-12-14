@@ -107,12 +107,12 @@ function setPage(status: TaskStatus, next: number) {
               <div class="mt-2 flex items-center justify-between gap-2 text-[11.5px] text-gray-500 dark:text-gray-400">
                 <span class="mono inline-flex min-w-0 flex-wrap items-center gap-1.5">
                   <span class="truncate">{{ task.repoName }}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{{ task.updatedAt }}</span>
                   <template v-if="task.assignee">
                     <span aria-hidden="true">·</span>
                     <span class="text-gray-700 dark:text-gray-300">@{{ task.assignee }}</span>
                   </template>
-                  <span aria-hidden="true">·</span>
-                  <span>{{ task.updatedAt }}</span>
                 </span>
                 <button
                   type="button"

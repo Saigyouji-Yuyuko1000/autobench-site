@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import type { TaskItem } from "../data/tasks";
 
 const props = defineProps<{
@@ -11,6 +11,12 @@ const emit = defineEmits<{
 }>();
 
 const dialogRef = ref<HTMLDialogElement | null>(null);
+
+const distinctRefs = computed(() => {
+  if (!props.task?.refs?.length) return [];
+  const target = props.task.targetRepo.replace(/\/+$/, "");
+  return props.task.refs.filter((r) => r.url.replace(/\/+$/, "") !== target);
+});
 
 watch(
   () => props.task,
@@ -89,7 +95,7 @@ function onBackdropClick(e: MouseEvent) {
 
         <div>
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            验收标准 / 阶段产物
+            阶段产物
           </div>
           <p class="mt-1 text-gray-700 dark:text-gray-300">
             {{ task.deliverable }}
@@ -112,12 +118,12 @@ function onBackdropClick(e: MouseEvent) {
           </p>
         </div>
 
-        <div v-if="task.refs && task.refs.length">
+        <div v-if="distinctRefs.length">
           <div class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
-            相关资料与开源仓库
+            参考资料
           </div>
           <ul class="mt-1.5 list-disc space-y-1 pl-5 text-xs">
-            <li v-for="item in task.refs" :key="item.url">
+            <li v-for="item in distinctRefs" :key="item.url">
               <a
                 :href="item.url"
                 target="_blank"
