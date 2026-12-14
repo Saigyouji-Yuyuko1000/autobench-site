@@ -3,7 +3,6 @@ import { computed, watchEffect } from "vue";
 import { useRoute } from "vue-router";
 import { findPostBySlug } from "../data/updates";
 import Fig1Architecture from "../components/figures/Fig1Architecture.vue";
-import Fig3JudgeLoop from "../components/figures/Fig3JudgeLoop.vue";
 
 const route = useRoute();
 const post = computed(() => findPostBySlug(String(route.params.slug || "")));
@@ -108,64 +107,9 @@ watchEffect(() => {
         正因为每个领域的造题逻辑差异巨大，我们把造题流程沉淀为<strong>可进化造题 Spec</strong>，安全边界交给 Docker 和 Harbor 容器挂载保证，再由 <code>Pipeline Agent</code> 展开并调度多个造题子 Agent 并行完成题面设计、判分器构建、环境封装与校准自审。每一轮结束后，Meta Agent 结合 Judge 诊断与真实轨迹，再去查阅知识库，直接修订和升级造题 Spec——进化的不只是某几道题，而是 AI 造 Benchmark 的整套流程与方法。
       </p>
 
-      <h3>1.3 Judge 思路：评审总纲打底 + 各领域由好到坏偏序插入闭环</h3>
-      <p>
-        光给一个新 Bench 打出 <code>0.81</code> 这样的绝对分，既不好判断它在当前领域里到底算什么档位，也很难检验 Judge 自己稳不稳定。参考
-        <cite class="paper">Benchmarks' Last Exam</cite>、<cite class="paper">Epoch AI Benchmark Reviews</cite>
-        与
-        <cite class="paper">BetterBench</cite>
-        的审计思路，我们正在围绕<strong>「评审总纲 + 各领域偏序插入闭环」</strong>推进 Judge 规则设计与实验验证：
-      </p>
-
-      <ul>
-        <li>
-          <strong>纯文本评审总纲</strong>：固定 <strong>50% 实跑检验 + 50% Multi-Agent Review</strong>。所有维度独立计分，单项失分只扣本项权重，不连带清零其他项；针对不同领域，支持通过 Auto Research 结合知识库同时挂载多个可扩展槽位，加 1 个占 20%，多个平分 30% 上限。
-        </li>
-        <li>
-          <strong>按领域构建由好到坏的 Benchmark 偏序列表</strong>：不同领域对高质量 Benchmark 的侧重差异很大，我们正在为各个领域分别整理一份由好到坏排序的公开 Benchmark 列表——这份偏序列表不只用于检验 Judge，更是 Judge 实际运作的核心依赖。
-        </li>
-        <li>
-          <strong>验证与使用统一，驱动造题流程优胜劣汰</strong>：验证阶段利用各领域的偏序列表测试 Judge 的区分能力与多次重测稳定性；实际评审时，把第 <code>t</code> 轮造题流程产出的 Bench <code>V_t</code> 匿名插入对应领域的偏序列表并按轮存档——如果 <code>V_t</code> 排在上一轮之上，说明这轮对造题流程的改进有效，继续沿用；如果排在之下，就建议 Meta 弃用这轮改法、回退到历史最优版本重新分叉。
-        </li>
-      </ul>
-
-      <!-- Figure 2 -->
-      <figure>
-        <div class="acl-canvas">
-          <Fig3JudgeLoop />
-        </div>
-        <figcaption>
-          <strong>Figure 2: Judge《评审总纲》与各领域偏序插入闭环。</strong>左侧通过 Auto Research 结合知识库生成整代冻结的评审细则；中间按 50% 实跑检验与 50% Multi-Agent Review 独立计分；右侧将第 <code>t</code> 轮流程产出的 Bench 匿名插入对应领域由好到坏的偏序列表，决定沿用本轮流程还是回退历史最优。
-        </figcaption>
-      </figure>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>评审大类</th>
-              <th>核心维度与默认权重</th>
-              <th>计分与槽位扩展规则</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. 实跑检验 · 50%</strong></td>
-              <td><code>1.1 偏序关系</code> 60% · <code>1.2 难度与饱和度</code> 40%，均在剔除坏题后的干净题集上复核</td>
-              <td>套件级直接计分，默认 <code>@3</code> 最高思考强度实跑；支持同时新增多项扩展槽位。</td>
-            </tr>
-            <tr>
-              <td><strong>2. Multi-Agent Review · 50%</strong></td>
-              <td><code>2.1 领域真实性</code> 25% · <code>2.2 防泄漏与隔离</code> 30% · <code>2.3 判分器与参考解</code> 45%</td>
-              <td>并行分片结合解题轨迹评审；各维独立打 <code>1 / 0.5 / 0</code>，单题加权后统一求均值推全集，大数据集采用抽样。</td>
-            </tr>
-            <tr>
-              <td><strong>可扩展槽位规则</strong></td>
-              <td>全部维度与槽位均独立计分，单项失分不连带清零其他项</td>
-              <td>顶层 <code>50/50</code> 锁死；加 1 个槽位占本大类 <code>20%</code>，核心缩至 80%；加 <code>k ≥ 2</code> 个平分 <code>30% ÷ k</code>，核心保底 70%。</td>
-            </tr>
-          </tbody>
-        </table>
+      <h3>1.3 Judge 思路</h3>
+      <div class="my-5 rounded-lg border border-dashed border-gray-300 bg-gray-50/70 px-5 py-4 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-400">
+        待补充：Judge 评审方案与实验验证正在迭代设计中，定稿后将在此更新。
       </div>
 
       <!-- SECTION 2: WHAT WE HAVE DONE -->
