@@ -43,7 +43,6 @@ watchEffect(() => {
         <div class="mono flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
           <span>{{ post.author }}</span>
           <span>{{ post.date }}</span>
-          <span>{{ post.readingTime }}</span>
         </div>
       </header>
 
