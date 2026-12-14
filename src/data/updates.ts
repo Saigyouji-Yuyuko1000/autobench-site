@@ -9,13 +9,13 @@ export interface UpdatePostMeta {
 
 export const UPDATE_POSTS: UpdatePostMeta[] = [
   {
-    slug: "2026-12-10",
-    date: "2026-12-10",
+    slug: "2026-12-14",
+    date: "2026-12-14",
     title: "AutoBench：让 AI 造出靠谱的 Benchmark，并让造题过程本身可进化",
     readingTime: "3 分钟速读",
-    author: "PrismShadow / PenguinHarness",
+    author: "PrismShadow",
     summary:
-      "讲清我们现在的整体思路、已完成的三层知识库与插件架构、为什么从绝对打分升级为单轨偏序插入闭环，以及眼下正在推进的实测工作。",
+      "讲清我们目前的整体架构思路、知识库分层设计、为什么面向各领域构建由好到坏的偏序 Judge 闭环，以及已完成和正在推进的核心工作。",
   },
 ];
 

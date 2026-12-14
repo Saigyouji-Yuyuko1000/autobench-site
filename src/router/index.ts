@@ -12,6 +12,10 @@ const router = createRouter({
       meta: { title: "AutoBench — 任务板与更新日志" },
     },
     {
+      path: "/updates/2026-12-10",
+      redirect: "/updates/2026-12-14",
+    },
+    {
       path: "/updates/:slug",
       name: "update-post",
       component: UpdatePostView,
