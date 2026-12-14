@@ -50,13 +50,7 @@ watchEffect(() => {
       <h2 id="vision">一、我们目前的整体思路</h2>
 
       <p>
-        今天做 Agent 评测卡在两个地方：一是手工造一套高难度、环境隔离严谨的 Benchmark 极慢，换一个新领域就得从头重新设计整套造题流程；二是 2026 年的多项公开审计已经实锤，哪怕是被旗舰模型发布会高频引用的明星 Benchmark，也普遍藏着大量坏题、判分误杀或作弊漏洞——例如
-        <cite class="paper">Benchmarks' Last Exam</cite>
-        逐题审计 8 个前沿 Bench 的 749 道题后确认 44.9% 存在实质缺陷，其中 71.7% 都在误杀好解；
-        <cite class="paper">Epoch AI Benchmark Reviews</cite>
-        把多个主流 Coding 与 Agent Bench 判为 Flawed；UC Berkeley 的
-        <cite class="paper">BenchJack</cite>
-        也在 10 个热门 Agent Bench 里自动扫出 219 处绕过漏洞。
+        今天做 Agent 评测卡在两个地方：一是手工造一套高难度、环境隔离严谨的 Benchmark 极慢，换一个新领域就得从头重新设计整套造题流程；二是哪怕是主流的明星 Benchmark，也普遍存在大量坏题、判分误杀和作弊漏洞。
       </p>
 
       <p>
