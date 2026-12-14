@@ -3,6 +3,7 @@ import { computed, watchEffect } from "vue";
 import { useRoute } from "vue-router";
 import { findPostBySlug } from "../data/updates";
 import Fig1Architecture from "../components/figures/Fig1Architecture.vue";
+import Fig2ProbeA from "../components/figures/Fig2ProbeA.vue";
 import AutoResearchPromptPost from "../components/posts/AutoResearchPromptPost.vue";
 
 const route = useRoute();
@@ -124,8 +125,33 @@ watchEffect(() => {
       </ul>
 
       <h4>Probe A：审计题目与评分器质量</h4>
+
+      <!-- Figure 2 -->
+      <figure>
+        <div class="acl-canvas">
+          <Fig2ProbeA />
+        </div>
+        <figcaption>
+          <strong>Figure 2: Probe A 题目与评分器质量审计流程。</strong>输入待测 Benchmark 后，先通过 Auto Research 冻结领域检查项与抽样计划，并做一次公共评分路径快检——确认全局失效直接判 R 停审；通过后再抽审 <code>m₁</code> 题，从三维度独立核查并按题号合并为单题 A / D / R，最终以双侧 95% Clopper–Pearson 区间对照 20% 红线落档，首轮判 D 时沿原序补抽至 <code>m₂</code> 题重算一次。
+        </figcaption>
+      </figure>
+
       <p>
-        抽题审查前，Judge 会先对公共评分器、子任务计分区间和汇总逻辑做一次快速核查，确认不存在致命的系统性错误——例如 <cite class="paper">TableBench</cite> 文本评分器返回 0–100 分，总分公式却直接加上 0–1 的可视化通过率，导致全答对总分异常。只要两次独立复现全局失效，就直接判 <strong>R</strong> 停审。
+        抽题审查前，Judge 会先顺着公共评分器和汇总逻辑走一遍已知输入，排查可能直接毁掉整榜分数的系统级硬伤，避免在公共基础设施已经坏掉的情况下白审几十道单题。典型问题主要有三类：
+      </p>
+      <ul>
+        <li>
+          <strong>单位与量纲不一致</strong>：例如 <cite class="paper">TableBench</cite> 的文本评分返回 0–100 分，可视化通过率却返回 0–1，总分公式直接相加导致全答对反而拿不到满分。
+        </li>
+        <li>
+          <strong>分母与汇总口径不自洽</strong>：例如 <cite class="paper">DataSciBench</cite> 给「完全通过率」和「平均完成度」用了不同分母，算出来的完全通过率反而超过平均完成度。
+        </li>
+        <li>
+          <strong>公共评分器违背基本契约</strong>：例如 <cite class="paper">TritonBench v1</cite> 的公共比对脚本只看 <code>stdout</code> 字符串相等、不检查进程退出码，导致直接抛出异常崩溃且无输出的程序被错判为通过。
+        </li>
+      </ul>
+      <p>
+        一旦在两次独立重置中稳定复现这类全局失效，就直接判 <strong>R</strong> 停审；如果是未彻底实锤的全局疑点，则继续抽审，最终最多把整榜原本的 A 压成 D。
       </p>
       <p>
         全局核查通过后，先由 Auto Research 结合领域资料与知识库预先冻结本领域的检查项、首抽题数 <code>m₁</code>、累计上限 <code>m₂</code> 与随机种子。抽出的每道题从三个并列维度独立审查并留存证据：<strong>题目有效性</strong>核对题目是否贴合目标考察能力，以及题面清晰度、可解性与参考答案是否正确；<strong>评分器有效性</strong>核对 Rubric 与判分逻辑是否对准目标能力、能否放行等价好解并拦住关键错误；<strong>领域扩展项</strong>补查该赛道特有的关键约束。按题号合并时，任一维度确认实质缺陷记 1 道 <strong>R</strong>，否则有关键项未查清记 1 道 <strong>D</strong>，其余记 1 道 <strong>A</strong>，同一道题查出多处错误也只计一次。
