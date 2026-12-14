@@ -8,7 +8,7 @@
 
     <div class="mt-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xs dark:border-gray-800">
       <svg
-        viewBox="0 0 880 436"
+        viewBox="0 0 880 460"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label="AutoBench 整体架构与造题流程进化闭环图"
@@ -28,6 +28,17 @@
             orient="auto-start-reverse"
           >
             <path d="M 0 1.4 L 8.6 5 L 0 8.6 z" fill="#2f64ea" />
+          </marker>
+          <marker
+            id="ha-blue-sm"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="5"
+            markerHeight="5"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1.6 L 8.6 5 L 0 8.4 z" fill="#477dfb" />
           </marker>
           <marker
             id="ha-teal"
@@ -64,7 +75,7 @@
           </marker>
         </defs>
 
-        <rect x="0.5" y="0.5" width="879" height="435" rx="10" fill="#ffffff" />
+        <rect x="0.5" y="0.5" width="879" height="459" rx="10" fill="#ffffff" />
 
         <!-- ROW 1: Super Agent <-> 可进化造题蓝图 -->
         <g filter="url(#home-arch-shadow)">
@@ -205,8 +216,8 @@
         <!-- Connector Row 2 -> Row 3 -->
         <line x1="177" y1="200" x2="177" y2="232" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ha-teal)" />
 
-        <!-- ROW 3: Parallel Synthesis Pipeline -->
-        <rect x="44" y="238" width="656" height="82" rx="11" fill="#f8fafc" stroke="#dbe3ee" stroke-width="1.2" />
+        <!-- ROW 3: Parallel Synthesis Pipeline (Clearly stepped 3-lane stack + fan-out) -->
+        <rect x="44" y="238" width="656" height="106" rx="11" fill="#f8fafc" stroke="#dbe3ee" stroke-width="1.2" />
         <text
           x="60"
           y="257"
@@ -218,21 +229,22 @@
           并行造题流水线
         </text>
         <text
-          x="682"
+          x="684"
           y="257"
           text-anchor="end"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
-          font-size="11"
-          font-weight="600"
+          font-size="11.5"
+          font-weight="700"
           fill="#184bd7"
         >
-          多题并行合成
+          ×N 多题并行合成
         </text>
 
-        <rect x="60" y="268" width="102" height="38" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3" />
+        <!-- Serial prep -->
+        <rect x="58" y="278" width="96" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3" />
         <text
-          x="111"
-          y="291.5"
+          x="106"
+          y="302.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12.5"
@@ -242,16 +254,41 @@
           清洗与挖题
         </text>
 
-        <line x1="162" y1="287" x2="188" y2="287" stroke="#2f64ea" stroke-width="1.6" marker-end="url(#ha-blue)" />
+        <!-- 1-to-3 Fan-out Fork into 3 Parallel Lanes -->
+        <line x1="154" y1="298" x2="168" y2="298" stroke="#477dfb" stroke-width="1.5" />
+        <path
+          d="M 168 298 L 168 290 Q 168 286 172 286 L 185 286"
+          fill="none"
+          stroke="#2f64ea"
+          stroke-width="1.5"
+          marker-end="url(#ha-blue-sm)"
+        />
+        <path
+          d="M 168 298 L 168 312 Q 168 316 172 316 L 194 316"
+          fill="none"
+          stroke="#477dfb"
+          stroke-width="1.4"
+          marker-end="url(#ha-blue-sm)"
+        />
+        <path
+          d="M 168 298 L 168 322 Q 168 326 172 326 L 203 326"
+          fill="none"
+          stroke="#7aa2f7"
+          stroke-width="1.3"
+          marker-end="url(#ha-blue-sm)"
+        />
 
-        <!-- Subtle stacked shadow for parallel worker lanes -->
-        <rect x="200" y="271" width="484" height="38" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
-        <rect x="194" y="265" width="486" height="44" rx="8" fill="#ffffff" stroke="#477dfb" stroke-width="1.4" />
+        <!-- Lane N (Back) -->
+        <rect x="210" y="286" width="474" height="44" rx="8" fill="#e8f0fe" stroke="#93c5fd" stroke-width="1.2" />
+        <!-- Lane 2 (Middle) -->
+        <rect x="201" y="276" width="474" height="44" rx="8" fill="#f5f8ff" stroke="#7aa2f7" stroke-width="1.3" />
+        <!-- Lane 1 (Front) -->
+        <rect x="192" y="266" width="474" height="44" rx="8" fill="#ffffff" stroke="#2f64ea" stroke-width="1.5" />
 
-        <rect x="204" y="272" width="98" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="202" y="273" width="96" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="253"
-          y="291.5"
+          x="250"
+          y="292.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12"
@@ -261,14 +298,14 @@
           设计题面
         </text>
 
-        <text x="312" y="291" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#94a3b8">
+        <text x="307" y="292" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#94a3b8">
           →
         </text>
 
-        <rect x="322" y="272" width="108" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="316" y="273" width="104" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="376"
-          y="291.5"
+          x="368"
+          y="292.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12"
@@ -278,14 +315,14 @@
           构建判分器
         </text>
 
-        <text x="440" y="291" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#94a3b8">
+        <text x="429" y="292" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#94a3b8">
           →
         </text>
 
-        <rect x="450" y="272" width="98" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
+        <rect x="438" y="273" width="96" height="30" rx="6" fill="#f1f5fe" stroke="#c9dafa" stroke-width="1" />
         <text
-          x="499"
-          y="291.5"
+          x="486"
+          y="292.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12"
@@ -295,14 +332,14 @@
           封装环境
         </text>
 
-        <text x="558" y="291" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">
+        <text x="543" y="292" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#0f766e">
           →
         </text>
 
-        <rect x="568" y="272" width="102" height="30" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+        <rect x="552" y="273" width="104" height="30" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
         <text
-          x="619"
-          y="291.5"
+          x="604"
+          y="292.5"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12"
@@ -313,14 +350,14 @@
         </text>
 
         <!-- Connector Row 3 -> Row 4 -->
-        <line x1="177" y1="320" x2="177" y2="350" stroke="#64748b" stroke-width="1.8" marker-end="url(#ha-slate)" />
+        <line x1="177" y1="344" x2="177" y2="374" stroke="#64748b" stroke-width="1.8" marker-end="url(#ha-slate)" />
 
         <!-- ROW 4: 新生成 Benchmark -> 独立偏序 Judge -->
         <g filter="url(#home-arch-shadow)">
-          <rect x="44" y="356" width="266" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+          <rect x="44" y="380" width="266" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
           <text
             x="177"
-            y="389.5"
+            y="413.5"
             text-anchor="middle"
             font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
             font-size="15"
@@ -331,12 +368,12 @@
           </text>
         </g>
 
-        <line x1="310" y1="384" x2="398" y2="384" stroke="#b45309" stroke-width="1.8" marker-end="url(#ha-amber)" />
+        <line x1="310" y1="408" x2="398" y2="408" stroke="#b45309" stroke-width="1.8" marker-end="url(#ha-amber)" />
 
         <g filter="url(#home-arch-shadow)">
-          <rect x="406" y="356" width="294" height="56" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+          <rect x="406" y="380" width="294" height="56" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
           <g
-            transform="translate(480, 374)"
+            transform="translate(480, 398)"
             fill="none"
             stroke="#b45309"
             stroke-width="1.7"
@@ -348,7 +385,7 @@
           </g>
           <text
             x="510"
-            y="389.5"
+            y="413.5"
             font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
             font-size="15"
             font-weight="700"
@@ -360,16 +397,16 @@
 
         <!-- Outer Closed-Loop Feedback Rail -->
         <path
-          d="M 700 384 L 774 384 Q 788 384 788 370 L 788 30 Q 788 16 774 16 L 191 16 Q 177 16 177 30 L 177 38"
+          d="M 700 408 L 774 408 Q 788 408 788 394 L 788 30 Q 788 16 774 16 L 191 16 Q 177 16 177 30 L 177 38"
           fill="none"
           stroke="#2f64ea"
           stroke-width="2"
           marker-end="url(#ha-blue)"
         />
-        <rect x="724" y="178" width="128" height="54" rx="9" fill="#f1f5fe" stroke="#aac4f8" stroke-width="1.2" />
+        <rect x="724" y="190" width="128" height="54" rx="9" fill="#f1f5fe" stroke="#aac4f8" stroke-width="1.2" />
         <text
           x="788"
-          y="201"
+          y="213"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="12"
@@ -380,7 +417,7 @@
         </text>
         <text
           x="788"
-          y="220"
+          y="232"
           text-anchor="middle"
           font-family="ui-sans-serif, system-ui, PingFang SC, sans-serif"
           font-size="11.5"
