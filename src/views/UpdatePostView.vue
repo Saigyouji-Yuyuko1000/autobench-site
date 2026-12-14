@@ -54,9 +54,7 @@ watchEffect(() => {
       </p>
 
       <p>
-        过去很多自动造榜工作把流水线写死成固定代码，能跑通单一赛道，却切不动领域、也没法越造越好。AutoBench 的核心思路是
-        <strong>让 AI 造出靠谱的 Benchmark，并且让“造 Benchmark 的整个过程”本身可进化</strong>
-        ——把整件事拆成<strong>三块彼此解耦的能力</strong>：<strong>面向 Agent 的知识库外脑</strong>、<strong>可进化的造题 Spec 与并行流水线</strong>、<strong>独立的偏序 Judge 负责验收并检验流程有没有变强</strong>。
+        过去大多数自动造榜工作，往往是针对某一个特定领域的 Benchmark 生产，人工 design 一套专门的生产流程。AutoBench 的核心思路是<strong>用 Auto Research 的方式把这套流程 design 的过程自动化</strong>，同时<strong>根据实际造出 Benchmark 的效果好坏，持续进化自己造 Benchmark 的过程</strong>。围绕这个闭环，我们把整套系统拆成<strong>三块彼此解耦的能力</strong>：<strong>面向 Agent 的知识库</strong>、<strong>可进化的造题 Spec 与并行流水线</strong>，以及<strong>负责验收并衡量流程有没有变强的独立偏序 Judge</strong>。
       </p>
 
       <!-- Figure 1 -->
@@ -84,8 +82,8 @@ watchEffect(() => {
         </figcaption>
       </figure>
 
-      <h3>1.2 让“造 Benchmark 的过程”本身可进化，不做僵硬脚本</h3>
-      <p>不同类型 Benchmark 的造题门道完全不同，没法用一套写死的脚本通吃所有赛道。举三个典型例子：</p>
+      <h3>1.2 让“造 Benchmark 的过程”本身可进化</h3>
+      <p>不同类型 Benchmark 的造题门道完全不同，很难靠同一套固定流程覆盖所有赛道。举三个典型例子：</p>
 
       <ul>
         <li>
@@ -114,7 +112,7 @@ watchEffect(() => {
       </ul>
 
       <p>
-        正因为每个领域的造题逻辑差异巨大，插件里刻意不写死僵硬的流程脚本：安全边界交给 Docker 和 Harbor 容器挂载保证；整个造题方法沉淀为<strong>可进化造题 Spec</strong>，由 <code>Pipeline Agent</code> 展开并调度多个造题子 Agent 并行完成题面设计、判分器构建、环境封装与校准自审。每一轮结束后，Meta Agent 结合 Judge 诊断与真实轨迹，再去查阅知识库，直接修订和升级造题 Spec——进化的不只是某几道题，而是 AI 造 Benchmark 的整套流程与方法。
+        正因为每个领域的造题逻辑差异巨大，我们把造题流程沉淀为<strong>可进化造题 Spec</strong>，安全边界交给 Docker 和 Harbor 容器挂载保证，再由 <code>Pipeline Agent</code> 展开并调度多个造题子 Agent 并行完成题面设计、判分器构建、环境封装与校准自审。每一轮结束后，Meta Agent 结合 Judge 诊断与真实轨迹，再去查阅知识库，直接修订和升级造题 Spec——进化的不只是某几道题，而是 AI 造 Benchmark 的整套流程与方法。
       </p>
 
       <h3>1.3 Judge 思路：评审总纲打底 + 各领域由好到坏偏序插入闭环</h3>
